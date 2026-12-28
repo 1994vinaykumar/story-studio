@@ -1,6 +1,8 @@
 # Story Studio 1.1
 
-Story Studio is a Codex skill and a local renderer for illustrated films and animated explainers. Direct actors, props and cameras in an editable shot plan, time cuts to speech, and export a landscape or portrait MP4. You can run the examples from a terminal without Codex or a voice service.
+Story Studio is a free, MIT-licensed animation skill for Codex and Claude Code. Turn a story into an editable shot plan, direct the characters and camera, then render a landscape or portrait MP4 on your computer. The included examples run without an AI account or paid video API.
+
+**[Set up Claude Code or Codex](#claude-code-and-codex)** · **[Render the first example](#install-and-render-your-first-film)**
 
 **[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#comparison)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0)
 
@@ -45,11 +47,28 @@ Choose **Story Studio** when the story needs several connected shots, a precise 
 
 The comparison video uses the Story Puppet 2.1 demo build. The table links to the published 2.0 release. Story Studio is a separate repository and skill. Both can be installed together. Keep existing Story Puppet projects in their original folder. To adapt one, preserve its timing and contact points, then rebuild a representative shot in the [Story Studio plan format](references/production.md). The two render commands and project formats differ.
 
+## Claude Code and Codex
+
+Both tools read the same [SKILL.md](SKILL.md). Place the **entire** `story-studio` folder in one of these locations. Keep the scripts, examples and references together.
+
+| Tool | In one project | For your user account | Start a request with |
+| --- | --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/story-studio/` | `~/.claude/skills/story-studio/` | `/story-studio` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/story-studio/` | `~/.agents/skills/story-studio/` | `$story-studio` |
+
+Install the dependencies below, then open your project in a new session. For example, in Claude Code try this scene.
+
+> /story-studio Make a six-second animation of a brass bird waking up. Start with a close-up of the key turning. Let the bird blink, flutter and land on a hand. Save an editable plan and a landscape MP4 in my project.
+
+Alternatively, run `git clone https://github.com/1994vinaykumar/story-studio.git` and start Claude Code inside the cloned directory. [CLAUDE.md](CLAUDE.md) imports the same instructions there. The version 1.1 ZIP supports the skill-folder method above. The root project instructions are available in the repository.
+
+**Access and testing.** The local renderer and skill are free. Your AI assistant may require a separate plan. We rendered a film with Codex. From a local `.claude/skills/story-studio/` installation, all 14 tests passed and the 480-frame Finch example rendered successfully. We have yet to verify a full generation inside Claude Code.
+
 ## Install and render your first film
 
 1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
 2. Install **Node.js 22 or newer** with npm, **FFmpeg and ffprobe** with libx264 and AAC support, and **Python 3.9+** with NumPy. The renderer searches your PATH for Python with NumPy. Set `STUDIO_PYTHON` to choose an interpreter. Rebuilding the catalogue also needs FFmpeg with libmp3lame.
-3. To use the skill with Codex, put the entire folder at `~/.agents/skills/story-studio/` for your own use or `.agents/skills/story-studio/` inside a project. See [Codex skill locations](https://developers.openai.com/codex/skills/). For terminal use, keep the folder anywhere.
+3. Choose a [skill folder](#claude-code-and-codex) for your assistant. For terminal use, keep the folder anywhere.
 4. Open the `story-studio` directory in a terminal. Run these commands there. The examples write to fresh paths and refuse to overwrite a previous export.
 
 ```sh
@@ -80,7 +99,7 @@ The `picture` command writes video alone. See [portrait and approved audio](refe
 
 ## Make a new film
 
-Try this in Codex with a script and, if available, an aligned recording.
+Try this in Codex, or replace `$story-studio` with `/story-studio` in Claude Code. You can also supply a script and an aligned recording.
 
 > Use $story-studio to explain how a bicycle bell works in 20 seconds. Start with a rider's thumb, cut inside the bell, then show the pedestrian's reaction. Keep the bike and rider recognizable across shots. Show me the shot sheet before the final render.
 
