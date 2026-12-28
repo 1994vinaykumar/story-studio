@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Studio 1.0 · Four short films</title>
+<meta name="description" content="Watch four animated films, browse the Story Studio library and open the editable shot plans.">
+<style>
+:root{--navy:#142f43;--teal:#076a64;--paper:#fbf7ed;--gold:#ffd065;--line:#d8dfd8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--navy);background:var(--paper)}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+header{background:var(--navy);color:white}
+.wrap{width:min(1210px,90%);margin:auto}
+nav,.links,.brand,.film,.intro{display:flex;align-items:center}
+nav,.intro{justify-content:space-between;gap:22px;flex-wrap:wrap}
+nav{padding:19px 0}nav a{color:white;text-decoration:none}nav a:hover{text-decoration:underline}
+.brand{font:700 25px Georgia,serif;gap:10px}.brand small{font:700 12px ui-monospace,monospace;color:var(--gold);padding-top:4px}
+.links{gap:22px;font-weight:600;flex-wrap:wrap;font-size:15px}
+.button{display:inline-block;text-decoration:none;padding:11px 18px;border-radius:9px;color:var(--navy);background:var(--gold);font-weight:720}
+.intro{margin:42px 0 25px}h1,h2,p{margin:0}
+h1{font:700 clamp(36px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-1.3px}
+.intro p{font-size:18px;max-width:700px;margin-top:10px;color:#43596a}
+main{padding-bottom:55px}
+.screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(278px,31%);gap:25px;align-items:start}
+video{display:block;background:var(--navy);aspect-ratio:16/9;width:100%;border-radius:17px;overflow:hidden}
+#menu{display:grid;gap:12px}
+.film{gap:15px;background:white;padding:10px;border-radius:13px;border:1px solid var(--line);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.film:hover{border-color:var(--teal)}
+.film[aria-current=true]{background:#e1f2ea;outline:2px solid var(--teal);outline-offset:-2px}
+.film img{width:40%;height:auto;border-radius:8px}
+.film strong{display:block;line-height:1.3;font-size:16px}
+small{font-weight:600;font-size:13px;color:#466473}.film small{display:block;margin-top:6px}
+h2{font:700 29px/1.2 Georgia,serif;margin:20px 0 8px}
+#caption{color:#39576b;max-width:700px}
+main .links{margin-top:16px}.border{border-top:1px solid #ccd6ce;margin-top:32px;padding-top:18px}
+.border p{max-width:860px;margin-bottom:15px}
+:focus-visible{outline:3px solid #cd5427;outline-offset:3px}
+@media(max-width:980px){.screen{display:flex;flex-direction:column}#menu{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}article{width:100%}.intro{margin-top:28px}.intro p{font-size:16px}}
+@media(max-width:580px){.film{display:block;padding:7px}.film img{width:100%;margin-bottom:7px}.film strong{font-size:14px}.links{gap:14px;font-size:14px}nav{gap:13px}nav .button{padding:8px 11px}.intro{margin-bottom:20px}h2{font-size:25px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+ <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.0</small></span>
+ <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/story-studio-v1.0.0.zip">Download skill ↓</a></div>
+</nav></header>
+<main class="wrap">
+ <div class="intro"><div><h1>Four films, frame by frame.</h1><p>Watch a key turn, a ferry set off or a signal cross the hills. Each film comes with its editable shot plan, illustrations and sound cues.</p></div></div>
+ <section class="screen" aria-label="Film player">
+  <article>
+   <video id="player" controls playsinline preload="none" aria-label="The Clockwork Finch" poster="demos/Clockwork-Finch.jpg" src="demos/Clockwork-Finch.mp4"></video>
+   <div aria-live="polite"><h2 id="title">The Clockwork Finch</h2><p id="caption">A sleepy mechanical bird gets a second chance at flight. Watch the gears turn and the moment its feet meet an open hand.</p></div>
+   <div class="links"><a id="source" href="https://github.com/1994vinaykumar/story-studio/blob/main/examples/finch.cjs">View shot plan</a><a id="download" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Clockwork-Finch.mp4">Download MP4 ↓</a></div>
+  </article>
+  <div id="menu" role="group" aria-label="Choose a film"></div>
+ </section>
+ <section class="border">
+  <h2>Build your own scene</h2>
+  <p>Story Studio is a Codex skill and a local animation toolkit. Browse 85 reusable entries, play 34 motion previews and listen to 15 sound cues. Copy an example into your project, then adapt the acting and timing.</p>
+  <div class="links"><a class="button" href="Catalogue.html">Search the library →</a><a href="https://github.com/1994vinaykumar/story-studio#install-and-render-your-first-film">Install and render</a><a href="https://github.com/1994vinaykumar/story-studio#story-studio-or-story-puppet">Compare with Story Puppet</a></div>
+ </section>
+</main>
+<script>
+const list=[
+ ['finch','The Clockwork Finch','Clockwork-Finch','16 s · Acting',document.getElementById('caption').textContent],
+ ['departure','Harbor Departure','Harbor-Departure','7.5 s · Editing','A pocket watch and a ticket set up a deadline. The cuts follow word timings. Turn on English captions to read the narration.'],
+ ['signal','Hilltop Relay','Hilltop-Relay','8 s · Explanation','A hill blocks the view. Follow the change from a telescope close-up to a map showing how five stations bridge four gaps.'],
+ ['radio','Morse by Radio','Morse-by-Radio','4 s · Sound','A dot, a dash and another dot spell R. Listen in stereo as the tones move from the sender to the receiver.']
+]
+const el=id=>document.getElementById(id),player=el('player'),buttons=[]
+function choose(){
+ const n=Math.max(0,list.findIndex(v=>v[0]===location.hash.slice(1)))
+ const [id,name,file,duration,text]=list[n]
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===n)))
+ player.pause()
+ player.replaceChildren()
+ player.setAttribute('aria-label',name)
+ player.poster='demos/'+file+'.jpg'
+ player.src='demos/'+file+'.mp4'
+ const track=document.createElement('track')
+ track.kind='captions';track.label='English';track.srclang='en';track.src='demos/'+file+'.vtt'
+ track.default=id==='departure'||id==='signal'
+ player.append(track);player.load()
+ el('title').textContent=name
+ el('caption').textContent=text
+ el('source').href='https://github.com/1994vinaykumar/story-studio/blob/main/examples/'+id+'.cjs'
+ el('download').href='https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/'+file+'.mp4'
+}
+list.forEach(([id,name,file,duration])=>{
+ const b=document.createElement('button')
+ b.className='film'
+ b.innerHTML='<img alt="" width="320" height="180" src="demos/'+file+'.jpg"><span><strong>'+name+'</strong><small>'+duration+'</small></span>'
+ b.onclick=()=>{history.pushState(null,'','#'+id);choose();player.play().catch(()=>{});if(innerWidth<981)player.scrollIntoView({block:'center'})}
+ el('menu').append(b);buttons.push(b)
+})
+addEventListener('hashchange',choose);choose()
+</script>
+</body></html>

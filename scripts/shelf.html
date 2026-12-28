@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Studio • Library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ea;color:#182f44;font:16px/1.44 system-ui,sans-serif}
+header{background:#163249;color:#fffbef;display:flex;align-items:center;justify-content:space-between;padding:22px 5%}header b{font:700 26px Georgia}header span{font:700 12px monospace;color:#ffcb4c;letter-spacing:2px}main{padding:28px 5% 60px;max-width:1650px;margin:auto}
+h1{font:600 clamp(31px,4vw,52px)/1.13 Georgia;margin:4px 0}p{color:#486072;margin:12px 0 22px}input,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #becfcd;border-radius:10px;background:white;padding:10px 14px}input{cursor:text;width:100%;font-size:18px;padding:15px 18px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button[aria-pressed=true],#copy{background:#09685e;color:white;border-color:#09685e}button:hover{border-color:#007f77}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:20px;margin-top:13px}
+.card{padding:0;text-align:left;overflow:hidden;border-radius:15px;box-shadow:0 3px #12374b15}.card:hover{transform:translateY(-2px)}img{display:block;width:100%;aspect-ratio:16/9}.card div{padding:12px 15px 16px}.card b{display:block;font-size:18px}small{font-size:11px;color:#006f64;letter-spacing:1px;font-weight:bold;text-transform:uppercase}code,pre{font:14px/1.6 monospace}
+dialog{border:0;border-radius:20px;padding:22px;color:inherit;max-width:min(590px,92vw);width:100%}dialog::backdrop{background:#0f203ed4}dialog img{border-radius:12px;margin:14px 0}dialog h2{margin:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f3;padding:14px;border-radius:10px}#close{float:right}#status{padding-left:10px}
+</style>
+<header><b>Story Studio</b><span>1.0 &nbsp; / &nbsp; LIBRARY</span></header>
+<main><h1>Build a scene</h1><p>Choose an illustration, performance, camera setup or sound cue. Open a card to preview motion, hear a cue or copy an example.</p>
+<input type="search" aria-label="Find a card" id="q" placeholder="Try telescope, grip, horse, gear or map">
+<nav id="nav"></nav><div id="count" role="status"></div><section id="grid"></section></main>
+<dialog id="detail"><button id="close">Close</button><small id="type"></small><h2 id="title"></h2><img id="image" alt=""><button id="play" hidden>Preview motion</button><audio id="audio" controls hidden></audio><p id="hint"></p><pre id="snippet"></pre><button id="copy">Copy example</button><span id="status" role="status"></span></dialog>
+<script>
+const data=/*CARDS*/,el=id=>document.getElementById(id)
+let section='All'
+let timer
+function stop(){
+ clearInterval(timer);el('audio').pause();el('audio').removeAttribute('src')
+}
+el('detail').onclose=stop
+function openCard(row){
+ stop()
+ el('audio').hidden=!row.audio
+ if(row.audio)el('audio').src=row.audio
+ el('play').hidden=!row.motion.length
+ el('play').onclick=()=>{
+  clearInterval(timer)
+  let i=0
+  timer=setInterval(()=>{
+   if(i>=row.motion.length){clearInterval(timer);el('image').src=row.image;return}
+   el('image').src=row.motion[i++]
+  },166)
+ }
+ el('image').src=row.image;el('type').textContent=row.section+'  /  '+row.id
+ el('title').textContent=row.name;el('snippet').textContent=row.code;el('status').textContent=''
+ el('hint').textContent=row.section==='Sound'?'Add the cue to a shot. Time starts at the cut. The picture suggests a use for the sound.':'Paste this inside draw(a, q). Change coordinates, timing and colors to fit the scene.'
+ el('detail').showModal()
+}
+function show(){
+ const terms=el('q').value.toLowerCase().trim().split(/\s+/)
+ const rows=data.filter(r=>(section==='All'||r.section===section)&&terms.every(s=>[r.section,r.id,r.name,r.tags].join(' ').toLowerCase().includes(s)))
+ el('count').textContent=rows.length+' of '+data.length+' cards'
+ el('grid').replaceChildren(...rows.map(r=>{
+  const b=document.createElement('button');b.className='card';b.innerHTML='<img alt=""><div><small></small><b></b></div>'
+  b.querySelector('img').src=r.image;b.querySelector('small').textContent=r.section+' / '+r.id;b.querySelector('b').textContent=r.name
+  b.onclick=()=>openCard(r);return b
+ }))
+ Array.from(el('nav').children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===section)))
+}
+for(const key of ['All',...new Set(data.map(c=>c.section))]){
+ const b=document.createElement('button');b.textContent=key;b.onclick=()=>{section=key;show()};el('nav').append(b)
+}
+el('q').oninput=show;el('close').onclick=()=>el('detail').close()
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('snippet').textContent);el('status').textContent='Copied'}catch{const s=getSelection();s.selectAllChildren(el('snippet'));el('status').textContent='Use your copy shortcut'}}
+show()
+</script></html>
