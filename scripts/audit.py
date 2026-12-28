@@ -5,7 +5,10 @@ parser=argparse.ArgumentParser()
 parser.add_argument('file')
 parser.add_argument('frames',type=int)
 parser.add_argument('--silent',action='store_true')
+parser.add_argument('--portrait',action='store_true')
 args=parser.parse_args()
+dims=(1080,1920) if args.portrait else (1920,1080)
+size='108:192' if args.portrait else '192:108'
 def probe(*cmd):
     return json.loads(subprocess.check_output(['ffprobe','-v','error',*cmd,'-of','json',args.file]))
 streams=probe('-show_streams')['streams']
@@ -13,10 +16,10 @@ v=next(s for s in streams if s['codec_type']=='video')
 a=next((s for s in streams if s['codec_type']=='audio'),None)
 def require(ok,detail):
     if not ok:raise SystemExit(detail)
-require((v['width'],v['height'],v['r_frame_rate'],v['avg_frame_rate'])==(1920,1080,'30/1','30/1'),'Expected 1080p at constant 30 fps')
+require((v['width'],v['height'],v['r_frame_rate'],v['avg_frame_rate'])==(*dims,'30/1','30/1'),'Expected 1080p at constant 30 fps')
 require(abs(float(v['duration'])-args.frames/30)<.001,'Incorrect duration')
 base=['ffmpeg','-nostdin','-v','error','-xerror','-i',args.file]
-p=subprocess.Popen([*base,'-an','-vf','scale=192:108:flags=bilinear,format=gray','-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE)
+p=subprocess.Popen([*base,'-an','-vf',f'scale={size}:flags=bilinear,format=gray','-fps_mode','passthrough','-f','rawvideo','-'],stdout=subprocess.PIPE)
 n=0
 prev=None
 streak=1

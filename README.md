@@ -1,8 +1,27 @@
-# Story Studio 1.0
+# Story Studio 1.1
 
-Direct an illustrated film one shot at a time. Story Studio is a Codex skill and a local renderer for character stories and animated explainers. It takes an editable shot plan, draws the animation, mixes stereo sound and exports an MP4. You can run the examples from a terminal without Codex or a voice service.
+Story Studio is a Codex skill and a local renderer for illustrated films and animated explainers. Direct actors, props and cameras in an editable shot plan, time cuts to speech, and export a landscape or portrait MP4. You can run the examples from a terminal without Codex or a voice service.
 
-**[Watch the four films](https://1994vinaykumar.github.io/story-studio/)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/story-studio-v1.0.0.zip)** · [All release files](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.0.0)
+**[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#comparison)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0)
+
+[![Heaven or His Dog? Side by side, the king asks to bring his companion. Studio 1.0 is on the left, Puppet 2.1 in the middle and Studio 1.1 on the right.](demos/Heaven-or-His-Dog-Comparison.jpg)](https://1994vinaykumar.github.io/story-studio/#comparison)
+
+**Heaven or His Dog?** Watch the same 60.4-second story with one soundtrack. At 0:19 the dog returns the king’s gaze. At 0:36 the hand follows the forehead as the ears relax. At 0:47 the elder appears in the same place as the dog. [Download the comparison MP4](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/Heaven-or-His-Dog-Comparison.mp4).
+
+## What changed in 1.1
+
+| Area | Studio 1.0 | Studio 1.1 |
+| --- | --- | --- |
+| Cast | Ten actor bases with wardrobe and pose controls | Keeps all ten and adds three full-body human presets plus a dog. Define named variants and reuse them across cuts. |
+| Acting | Waves, reaches, prop grips and eye direction | Direct brows, lids, mouth, gaze and tilt separately from a refusal, an appeal or a hand to the heart. |
+| Motion | Planted walks, hand anchors and prop contacts | Add a diagonal trot, sitting, ear reactions and a moving forehead target for a hand. |
+| Framing | 1920 × 1080 landscape | Also supports 1080 × 1920 portrait across the camera, proofs, encoder and audit at 30 fps. |
+| Sound and text | Voice mixing, stereo cues and switchable captions | Read SRT cues, optionally paint captions and export silent picture for use with a finished soundtrack. |
+| Catalogue | 85 cards, 34 motion previews and 15 sound cues | 98 cards, 40 motion previews and 15 sound cues. [Save the offline HTML](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/Story-Studio-Library.html). |
+
+**Upgrading from 1.0** — Keep custom plans in their own project folder and extract the new skill separately. Existing actor calls and landscape defaults still work. To try the new performers, start with the [four-second portrait example](examples/companion.cjs) and the [acting guide](references/acting.md). The [1.0 release](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.0.0) remains available.
+
+## Four editable landscape films
 
 | [![A teal mechanical bird lands on a girl's hand](demos/Clockwork-Finch.jpg)](https://1994vinaykumar.github.io/story-studio/#finch) | [![The island ferry at a coastal village](demos/Harbor-Departure.jpg)](https://1994vinaykumar.github.io/story-studio/#departure) |
 |:---|:---|
@@ -10,25 +29,25 @@ Direct an illustrated film one shot at a time. Story Studio is a Codex skill and
 | [![An operator looks through a brass telescope](demos/Hilltop-Relay.jpg)](https://1994vinaykumar.github.io/story-studio/#signal) | [![Two radios exchange a dot, dash and dot](demos/Morse-by-Radio.jpg)](https://1994vinaykumar.github.io/story-studio/#radio) |
 | **Hilltop Relay** · 8 s<br>Follow a sightline and count the gaps between five stations.<br>[Watch](https://1994vinaykumar.github.io/story-studio/#signal) · [MP4](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Hilltop-Relay.mp4) · [Edit the diagram](examples/signal.cjs) | **Morse by Radio** · 4 s<br>Follow the letter R from transmitter to receiver in stereo.<br>[Watch](https://1994vinaykumar.github.io/story-studio/#radio) · [MP4](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Morse-by-Radio.mp4) · [Edit the pulses](examples/radio.cjs) |
 
-[Download all four MP4s](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Story-Studio-Demos-v1.0.0.zip) or [save the offline library](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Story-Studio-Library.html). All demos are 1920 × 1080 at 30 fps with 48 kHz stereo. Harbor Departure and Hilltop Relay have optional English captions. The films use music and effects. Supply your own recording to add narration.
+[Download the four original MP4s](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Story-Studio-Demos-v1.0.0.zip). These four films are 1920 × 1080 at 30 fps with 48 kHz stereo effects and music. Harbor Departure and Hilltop Relay have optional English captions. Supply your own recording to add narration.
 
 ## Story Studio or Story Puppet?
 
 Choose **Story Studio** when the story needs several connected shots, a precise relationship to a voice take, or a diagram that changes with the explanation. Choose **[Story Puppet](https://github.com/1994vinaykumar/story-puppet)** for a compact performance study or to keep working with its existing rigs and scenes. Both support hand-drawn vector artwork, expressive acting, contact checks and local rendering.
 
-| Decision | [Story Puppet 2.0](https://github.com/1994vinaykumar/story-puppet/releases/tag/v2.0.0) | Story Studio 1.0 |
+| Decision | [Story Puppet 2.0](https://github.com/1994vinaykumar/story-puppet/releases/tag/v2.0.0) | Story Studio 1.1 |
 |---|---|---|
 | Starting point | Pick a named scene such as Hatchling, then adapt its poses, props and camera. | Write a sequence of shots with end times, focal points, camera moves and sound cues. |
-| Character work | Classic, court and modern rigs demonstrate lifts, walks and reactions. | Ten editable character bases share acting controls for expressions, hand contacts and wardrobe. |
+| Character work | Classic, court and modern rigs demonstrate lifts, walks and reactions. | Use the original ten actors or the new full-body performers and companion. Direct each character’s gaze, gestures and contacts. |
 | Editing | The published examples are five or ten seconds each. | The last shot sets the film length. Cuts can follow word timestamps and continuous narration. |
 | Sound | Generate companion effects for specific scenes or supply a track. | Sequence music and effects alongside the action, lower the bed under speech and add switchable captions. |
-| Reuse | Study a working scene and adapt its source. | Search 85 cards, preview 34 movements, audition 15 cues and copy an example into a shot. |
+| Reuse | Study a working scene and adapt its source. | Search 98 cards, preview 40 movements, audition 15 cues and copy an example into a shot. |
 
-Story Studio is a separate repository and skill. Both can be installed together. Keep existing Story Puppet projects in their original folder. To adapt one, preserve its timing and contact points, then rebuild a representative shot in the [Story Studio plan format](references/production.md). The two render commands and project formats differ.
+The comparison video uses the Story Puppet 2.1 demo build. The table links to the published 2.0 release. Story Studio is a separate repository and skill. Both can be installed together. Keep existing Story Puppet projects in their original folder. To adapt one, preserve its timing and contact points, then rebuild a representative shot in the [Story Studio plan format](references/production.md). The two render commands and project formats differ.
 
 ## Install and render your first film
 
-1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/story-studio-v1.0.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
+1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
 2. Install **Node.js 22 or newer** with npm, **FFmpeg and ffprobe** with libx264 and AAC support, and **Python 3.9+** with NumPy. The renderer searches your PATH for Python with NumPy. Set `STUDIO_PYTHON` to choose an interpreter. Rebuilding the catalogue also needs FFmpeg with libmp3lame.
 3. To use the skill with Codex, put the entire folder at `~/.agents/skills/story-studio/` for your own use or `.agents/skills/story-studio/` inside a project. See [Codex skill locations](https://developers.openai.com/codex/skills/). For terminal use, keep the folder anywhere.
 4. Open the `story-studio` directory in a terminal. Run these commands there. The examples write to fresh paths and refuse to overwrite a previous export.
@@ -44,6 +63,20 @@ node scripts/studio.cjs audit renders/finch.mp4 480
 ```
 
 The edge sheet shows the first, middle and last frame of every shot. Open it before rendering. The audit checks the 480 expected frames and the audio clock, then flags large image changes, low-detail frames and long holds for review. Look at the flagged frames and listen to the final mix.
+
+### Try a portrait performance
+
+The companion example uses an eye movement, head tilt and a hand that follows the dog as it settles. Run these commands in the skill directory after the installation steps above.
+
+```sh
+node scripts/library.cjs dog
+node scripts/library.cjs --code comfort
+node scripts/studio.cjs edges examples/companion.cjs renders/portrait-edges.jpg
+node scripts/studio.cjs picture examples/companion.cjs renders/companion.mp4
+node scripts/studio.cjs audit renders/companion.mp4 120 --portrait --silent
+```
+
+The `picture` command writes video alone. See [portrait and approved audio](references/acting.md#portrait-and-approved-audio) for the FFmpeg command to copy a finished AAC soundtrack and add an English subtitle track.
 
 ## Make a new film
 
@@ -70,10 +103,10 @@ node scripts/studio.cjs check examples/departure.cjs
 node scripts/studio.cjs render examples/departure.cjs renders/narrated.mp4 voice.wav
 ```
 
-A take that contains speech beyond the final frame needs a longer plan. Use the frame count printed by `check` for the audit. For another aspect ratio, recompose the artwork and update both encoding and validation. Only run trusted plans because they execute local JavaScript.
+A take that contains speech beyond the final frame needs a longer plan. Use the frame count printed by `check` for the audit. For vertical output, set `format:'portrait'` in the plan, recompose on a 720 × 1280 logical stage and pass `--portrait` to the audit. Only run trusted plans because they execute local JavaScript.
 
 ## Release and license
 
-[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/SHA256SUMS.txt) · [MIT license](LICENSE)
+[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/SHA256SUMS.txt) · [MIT license](LICENSE)
 
-Story Studio carries forward motion helpers from Story Puppet and retains the original attribution. This release includes no private voice recordings, accounts or API keys.
+Story Studio carries forward motion helpers from Story Puppet and retains the original attribution. The comparison is a finished demonstration with narration. The skill ZIP contains the reusable code, catalogue and example plans. The comparison project and source recordings are separate.

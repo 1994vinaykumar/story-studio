@@ -4,7 +4,9 @@ const fs=require('node:fs')
 const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas')
 const clamp=x=>Math.min(1,Math.max(0,x))
 const {lids,beat,stride}=require('./motion.cjs')
-const c=createCanvas(1920,1080),g=c.getContext('2d')
+function makeStage(portrait){
+const width=portrait?720:1280,height=portrait?1280:720
+const c=createCanvas(width*1.5,height*1.5),g=c.getContext('2d')
 g.scale(1.5,1.5);g.lineJoin=g.lineCap='round'
 function font(alias,custom,choices){
  const file=custom||choices.find(p=>fs.existsSync(p))
@@ -21,7 +23,7 @@ const rep=(n,f)=>{for(let i=0;i<n;i++)f(i)},both=f=>{f(-1);f(1)}
 function local(fn){g.save();try{fn()}finally{g.restore()}}
 function at(x,y,k,a,fn,sy=k){if(!k||!sy)return;local(()=>{g.translate(x,y);if(a)g.rotate(a);g.scale(k,sy);fn()})}
 function flip(d,fn){at(0,0,d,0,fn,1)}
-function cam(x,y,z,f){at(640,360,z,0,()=>at(-x,-y,1,0,f))}
+function cam(x,y,z,f){at(width/2,height/2,z,0,()=>at(-x,-y,1,0,f))}
 function fade(v,f){if(v<=0)return;local(()=>{g.globalAlpha*=Math.min(1,v);f()})}
 function grad(y,h,...cs){const a=g.createLinearGradient(0,y,0,y+h);cs.forEach((c,i)=>a.addColorStop(i/(cs.length-1),c));return a}
 function paint(a,f,k,w){if(f){g.fillStyle=f;g.fill(a)}if(k){g.lineWidth=w;g.strokeStyle=k;g.stroke(a)}}
@@ -598,7 +600,7 @@ function legRun(front,far,bob){
  dot(N,FY,12,col)
  at(X,y,1,rot,()=>path('M-13 -12L7 -15L23 -3L24 9H-14Z',K,K,3))
 }
-function horse(x,y,z){
+function horse(x,y,z,options={}){
  const ph=tw*t*1.68,bob=10*cos(ph-.22),swing=sin(ph)
  at(x,y,z,0,()=>{
  ell(3,1,218,12,'#87411c42')
@@ -622,6 +624,10 @@ function horse(x,y,z){
  path('M-83 -225H51L43 -146L-35 -132L-86 -161Z',B,K,4);pen('M-76 -167L-33 -144L34 -156',Y,4)
  rect(-78,-244,145,25,'#73372c',9,K,4)
  rect(-82,-209,74,57,O,10,K,4);pen('M-78 -204L-45 -178L-12 -202',A,3);dot(-45,-178,6,Y)
+ if(options.harness){
+ pen('M-288 -211Q-44 -122 224 '+(-238+8*swing),K,5)
+ pen('M-288 -221Q-44 -132 224 '+(-247+8*swing),Y,3)
+ }else{
  at(-24,-243+.5*bob,1,.34+.055*swing,()=>{
  path('M-23 0Q-52 -32 -27 -106H31L51 -11L-5 6Z',B,K,4)
  face(5,5,-133,.55,1,{look:1,smile:.58,tilt:-.24,blink:lids(floor(t*30)%59,[44])})
@@ -635,6 +641,7 @@ function horse(x,y,z){
  pen('M96 '+handY+'Q169 -188 224 '+(-238+8*swing),K,4);palm(97,handY,0,5)
  pen('M-11 -236L38 -205L-3 -144',K,34);pen('M-11 -236L38 -205L17 -173',D,25)
  pen('M0 -149L23 -138',K,19)
+ }
  })
  legRun(0,0,bob);legRun(1,0,bob)
  })
@@ -953,13 +960,23 @@ function carry(left,right,x,y,draw,{span=129,z=1.65,faceY=292,spread=384}={}){
  return points
 }
 
- const api={t,n,c,g,dockSign,finish,message,wipe,carry,local,at,flip,cam,fade,grad,mask,clip,circ,rect,title,line,ell,dot,path,pen,poly,spark,
+ const api={t,n,c,g,width,height,dockSign,finish,message,wipe,carry,local,at,flip,cam,fade,grad,mask,clip,circ,rect,title,line,ell,dot,path,pen,poly,spark,
   colors:{ink:K,dark:D,paper:W,cream:P,gold:Y,lemon:H,red:R,berry:V,blue:B,teal:T,mint:M,wood:O,oak:A},
   sm,lin,pop,mix,rand,rep,both,actor,walk,anchor,pose,rig,gait,
   sky,cloud,hill,pine,bush,water,house,village,lightHouse,distant,bay,field,grass,leaf,flutter,bunting,gull,
   ring,ferry,deck,pier,passengers,quill,plank,clock,pass,sign,kite,sock,mill,envelope,seal,bag,horse,gallop,
   signal,tower,telescopeAt,bug,oranges,levers,optics,through,divide,lineup,route,travel,atlas,relay}
  for(const [name,fn] of Object.entries({...require('./workshop.cjs'),...require('./radio.cjs')}))api[name]=(...args)=>fn(api,...args)
+ Object.assign(api,require('./performers.cjs').bind(api,wardrobe))
  return api
 }
-module.exports={c,g,frame,rig,names,anchor,pose}
+return {c,g,frame,rig,names,anchor,pose,width,height}
+}
+const landscape=makeStage(false)
+let portrait
+function stage(format='landscape'){
+ if(format==='landscape')return landscape
+ if(format==='portrait')return portrait??=makeStage(true)
+ throw RangeError('Unknown format '+format)
+}
+module.exports={...landscape,stage}

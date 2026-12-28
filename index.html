@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Studio 1.0 · Four short films</title>
-<meta name="description" content="Watch four animated films, browse the Story Studio library and open the editable shot plans.">
+<title>Story Studio 1.1 · Heaven or His Dog?</title>
+<meta name="description" content="Compare three animated performances with the same soundtrack. Browse 98 reusable cards and explore four editable films.">
 <style>
 :root{--navy:#142f43;--teal:#076a64;--paper:#fbf7ed;--gold:#ffd065;--line:#d8dfd8}
 *{box-sizing:border-box}
@@ -39,54 +39,93 @@ main .links{margin-top:16px}.border{border-top:1px solid #ccd6ce;margin-top:32px
 :focus-visible{outline:3px solid #cd5427;outline-offset:3px}
 @media(max-width:980px){.screen{display:flex;flex-direction:column}#menu{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}article{width:100%}.intro{margin-top:28px}.intro p{font-size:16px}}
 @media(max-width:580px){.film{display:block;padding:7px}.film img{width:100%;margin-bottom:7px}.film strong{font-size:14px}.links{gap:14px;font-size:14px}nav{gap:13px}nav .button{padding:8px 11px}.intro{margin-bottom:20px}h2{font-size:25px}}
+#player[data-comparison="true"]{aspect-ratio:144/91}
+#beats:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#beats button{font:600 14px system-ui;color:var(--teal);padding:8px 11px;border:1px solid #a7c7c4;border-radius:8px;background:#fff;cursor:pointer}
+#beats button:hover{background:#e1f2ea}
+.film img{aspect-ratio:16/9;object-fit:contain;background:var(--navy)}
+.film:first-child img{aspect-ratio:144/91}
+@media(max-width:980px){.film:first-child{grid-column:1/-1;display:flex;align-items:center}.film:first-child img{width:30%;margin:0}}
 </style>
 </head>
 <body>
 <header><nav class="wrap">
- <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.0</small></span>
- <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/story-studio-v1.0.0.zip">Download skill ↓</a></div>
+ <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.1</small></span>
+ <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip">Download skill ↓</a></div>
 </nav></header>
 <main class="wrap">
- <div class="intro"><div><h1>Four films, frame by frame.</h1><p>Watch a key turn, a ferry set off or a signal cross the hills. Each film comes with its editable shot plan, illustrations and sound cues.</p></div></div>
+ <div class="intro"><div><h1 id="headline">One story, three performances.</h1><p id="intro">Watch the king glance down and the dog look up. Compare three versions of the same story, then explore four editable short films.</p></div></div>
  <section class="screen" aria-label="Film player">
   <article>
-   <video id="player" controls playsinline preload="none" aria-label="The Clockwork Finch" poster="demos/Clockwork-Finch.jpg" src="demos/Clockwork-Finch.mp4"></video>
-   <div aria-live="polite"><h2 id="title">The Clockwork Finch</h2><p id="caption">A sleepy mechanical bird gets a second chance at flight. Watch the gears turn and the moment its feet meet an open hand.</p></div>
-   <div class="links"><a id="source" href="https://github.com/1994vinaykumar/story-studio/blob/main/examples/finch.cjs">View shot plan</a><a id="download" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/Clockwork-Finch.mp4">Download MP4 ↓</a></div>
+   <video id="player" controls playsinline preload="none" aria-label="Heaven or His Dog? Three versions" data-comparison="true" poster="demos/Heaven-or-His-Dog-Comparison.jpg" src="demos/Heaven-or-His-Dog-Comparison.mp4"></video>
+   <div aria-live="polite"><h2 id="title">Heaven or His Dog?</h2><p id="caption">From left to right, compare Story Studio 1.0, Story Puppet 2.1 and Story Studio 1.1. All three share one soundtrack. Choose a moment below to see how the acting changes.</p></div>
+   <div id="beats" role="group" aria-label="Jump to a moment in the comparison">
+    <button type="button" data-at="17.4">0:17 · Eye contact</button>
+    <button type="button" data-at="20.55">0:21 · Refusal</button>
+    <button type="button" data-at="34.05">0:34 · A gentle touch</button>
+    <button type="button" data-at="41.04">0:41 · Footsteps</button>
+    <button type="button" data-at="45.0">0:45 · The reveal</button>
+   </div>
+   <div class="links"><a id="source" href="https://github.com/1994vinaykumar/story-studio/blob/main/references/acting.md">Read the acting guide</a><a id="download" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/Heaven-or-His-Dog-Comparison.mp4">Download MP4 ↓</a></div>
   </article>
   <div id="menu" role="group" aria-label="Choose a film"></div>
  </section>
  <section class="border">
+  <h2>What changed in 1.1</h2>
+  <p>The king can reach out while holding a worried expression. The dog can look back, move its ears and settle under his hand. The new performers keep their identity across shots, and you can now compose a portrait film from the first sketch through the final frame.</p>
+  <div class="links"><a href="https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0">Full release notes</a><a href="https://github.com/1994vinaykumar/story-studio/blob/main/examples/companion.cjs">Try the portrait example</a><a href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/Story-Studio-Library.html">Save the offline library ↓</a></div>
+ </section>
+ <section class="border">
   <h2>Build your own scene</h2>
-  <p>Story Studio is a Codex skill and a local animation toolkit. Browse 85 reusable entries, play 34 motion previews and listen to 15 sound cues. Copy an example into your project, then adapt the acting and timing.</p>
+  <p>Story Studio is a Codex skill and a local animation toolkit. Browse 98 reusable entries, play 40 motion previews and listen to 15 sound cues. Copy an example into your project, then adapt the acting and timing.</p>
   <div class="links"><a class="button" href="Catalogue.html">Search the library →</a><a href="https://github.com/1994vinaykumar/story-studio#install-and-render-your-first-film">Install and render</a><a href="https://github.com/1994vinaykumar/story-studio#story-studio-or-story-puppet">Compare with Story Puppet</a></div>
  </section>
 </main>
 <script>
 const list=[
- ['finch','The Clockwork Finch','Clockwork-Finch','16 s · Acting',document.getElementById('caption').textContent],
+ ['comparison','Heaven or His Dog?','Heaven-or-His-Dog-Comparison','60.4 s · Comparison',document.getElementById('caption').textContent],
+ ['finch','The Clockwork Finch','Clockwork-Finch','16 s · Acting','A sleepy mechanical bird gets a second chance at flight. Watch the gears turn and the moment its feet meet an open hand.'],
  ['departure','Harbor Departure','Harbor-Departure','7.5 s · Editing','A pocket watch and a ticket set up a deadline. The cuts follow word timings. Turn on English captions to read the narration.'],
  ['signal','Hilltop Relay','Hilltop-Relay','8 s · Explanation','A hill blocks the view. Follow the change from a telescope close-up to a map showing how five stations bridge four gaps.'],
  ['radio','Morse by Radio','Morse-by-Radio','4 s · Sound','A dot, a dash and another dot spell R. Listen in stereo as the tones move from the sender to the receiver.']
 ]
 const el=id=>document.getElementById(id),player=el('player'),buttons=[]
+const headline=el('headline').textContent,summary=el('intro').textContent
 function choose(){
  const n=Math.max(0,list.findIndex(v=>v[0]===location.hash.slice(1)))
  const [id,name,file,duration,text]=list[n]
  buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===n)))
  player.pause()
  player.replaceChildren()
+ const comparison=id==='comparison'
+ el('headline').textContent=comparison?headline:'Four editable short films.'
+ el('intro').textContent=comparison?summary:'Open a shot plan to see how the camera, acting and sound fit together. Choose the comparison for a tour of Story Studio 1.1.'
+ document.title='Story Studio 1.1 · '+name
+ el('beats').hidden=!comparison
+ player.dataset.comparison=String(comparison)
  player.setAttribute('aria-label',name)
  player.poster='demos/'+file+'.jpg'
  player.src='demos/'+file+'.mp4'
- const track=document.createElement('track')
- track.kind='captions';track.label='English';track.srclang='en';track.src='demos/'+file+'.vtt'
- track.default=id==='departure'||id==='signal'
- player.append(track);player.load()
+ if(!comparison){
+  const track=document.createElement('track')
+  track.kind='captions';track.label='English';track.srclang='en';track.src='demos/'+file+'.vtt'
+  track.default=id==='departure'||id==='signal'
+  player.append(track)
+ }
+ player.load()
  el('title').textContent=name
  el('caption').textContent=text
- el('source').href='https://github.com/1994vinaykumar/story-studio/blob/main/examples/'+id+'.cjs'
- el('download').href='https://github.com/1994vinaykumar/story-studio/releases/download/v1.0.0/'+file+'.mp4'
+ const repo='https://github.com/1994vinaykumar/story-studio'
+ el('source').textContent=comparison?'Read the acting guide':'View shot plan'
+ el('source').href=repo+'/blob/main/'+(comparison?'references/acting.md':'examples/'+id+'.cjs')
+ el('download').href=repo+'/releases/download/'+(comparison?'v1.1.0':'v1.0.0')+'/'+file+'.mp4'
+}
+for(const button of el('beats').querySelectorAll('button')){
+ button.onclick=()=>{
+  player.currentTime=Number(button.dataset.at)
+  player.play().catch(()=>{})
+  if(innerWidth<981)player.scrollIntoView({block:'center'})
+ }
 }
 list.forEach(([id,name,file,duration])=>{
  const b=document.createElement('button')

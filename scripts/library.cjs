@@ -25,6 +25,24 @@ group('Acting',[
  ['lineup','Introduce the team','ensemble cast panels roster', (a,q)=>a.lineup(['guide','maker','scholar','grower','captain'],q.u)],
  ['wardrobe','Costume variation','suit clothing palette outfit',a=>a.actor(591,348,2.14,{base:'guide',coat:'#a03544',shade:'#662345',trim:'#a1dfd9',hair:'#24223a'})]
 ])
+group('Cast',[
+ ['sovereign','Travelling monarch','king hero crown ruby tilak moustache warm full body',a=>a.perform(640,671,1.27,'sovereign',{heart:1,mood:'relieved'})],
+ ['guardian','Keeper of the gates','royal guardian spire silhouette firm open palm stop',a=>a.perform(640,666,1.26,'guardian',{dir:-1,palm:1,mood:'firm'})],
+ ['sage','Elder with a topknot','sage white bun soft beard smile teal',a=>a.perform(640,663,1.31,'sage',{offer:1,mood:'relieved',look:.9})],
+ ['companion','Little companion','dog pup ears cream muzzle animal stand',a=>a.hound(602,639,2.39,{tilt:-.23,tongue:.68})],
+ ['angles','Turn the head','face front profile three quarter beard moustache',a=>[0,.5,1].forEach((turn,i)=>a.at(220+i*417,410,1.84,0,()=>a.head('sovereign',{turn,look:turn,style:{beard:'round'}})))],
+ ['moods','Five expressions','face emotion neutral concerned firm surprised relieved',a=>['neutral','concerned','firm','surprised','relieved'].forEach((mood,i)=>a.at(140+i*250,374,1.19,0,()=>a.head('sovereign',{mood,turn:.36})))],
+ ['harness','Harnessed horse','bridle reins gallop riderless',a=>a.horse(650,608,1.17,{harness:true})]
+])
+group('Acting',[
+ ['request','Appeal then pledge','palm up hand heart shoulder sleeve gesture',(a,q)=>{const v=q.ease(.88,1.49);a.perform(634,662,1.33,'sovereign',{offer:q.ease(0,.54)*(1-v),heart:v,mood:'concerned',look:1})}],
+ ['halt','A firm answer','stop palm no head shake brows',(a,q)=>a.perform(620,656,1.26,'guardian',{palm:q.ease(.08,.65),tilt:.058*Math.sin(q.s*8)*q.pulse(.22,.44,1.23,1.55),look:1,mood:'firm'})],
+ ['listen','Listen and settle','dog look up tilt ears tongue sit blink animal',(a,q)=>{const u=q.ease(.14,.6);a.hound(590,630,2.23,{ear:1-u,dy:-q.ease(0,.14),tilt:-.45*u,tongue:u,sit:q.ease(.88,1.5),look:.86})}],
+ ['return-look','Find each other','dog eye contact eyeline glance reaction tilt',(a,q)=>{a.perform(760,641,1.23,'sovereign',{dir:-1,...q.react(.15,0,1,1,.29)});a.hound(447,641,1.37,{tilt:-.45*q.ease(.57,1.15),dy:-q.ease(.4,.52),look:1})}],
+ ['comfort','Settle under a hand','dog contact palm touch pet wrist hold',(a,q)=>{const reach=q.ease(.07,.93),settle=q.ease(.96,1.36),dog=a.hound(480,645,1,{tilt:-.33+.28*reach,ear:settle,settle,blink:settle});a.perform(752,647,1.16,'sovereign',{dir:-1,reach,lean:42*reach,drop:45*reach,tilt:.26,dy:1,look:.85,touch:dog.crown})}],
+ ['trot','Travelling companions','dog walk planted foot paw steps trot ground',(a,q)=>{a.field();const walk={distance:371,progress:q.u,steps:9};a.perform(555,653,1.23,'sovereign',{walk,look:.9});a.hound(244,653,1.16,{walk:{...walk,steps:13},tilt:-.28,tongue:.4})}]
+])
+
 group('Places',[
  ['workshop','Inventor’s room','interior desk technology jars',a=>{a.workshop();a.bench()}],
  ['bay','Fishing harbor','boats water town shore coast port',a=>a.bay()],

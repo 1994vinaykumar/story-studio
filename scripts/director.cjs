@@ -1,5 +1,5 @@
 'use strict'
-const {c,g,frame}=require('./art.cjs')
+const {stage}=require('./art.cjs')
 const {reaction,beat,ramp}=require('./motion.cjs')
 const fps=30
 const index=t=>{
@@ -25,6 +25,7 @@ function words(rows){
 }
 function direct(plan){
  if(!plan?.shots?.length)throw Error('Missing shots')
+ const {c,g,frame,width,height}=stage(plan.format)
  let frames=0
  const shots=plan.shots.map((q,i)=>{
   const start=frames,end=index(q.to)
@@ -54,12 +55,12 @@ function direct(plan){
  }
  const resolve=(x,q)=>typeof x==='function'?x(q):x
  function lens(q){
-  const [x,y,z]=resolve(q.shot.camera,q)??[640,360,1]
+  const [x,y,z]=resolve(q.shot.camera,q)??[width/2,height/2,1]
   if(![x,y,z].every(Number.isFinite)||z<=0)throw Error('Invalid camera at '+q.global)
   const focus=resolve(q.shot.focus,q)
   if(focus){
    for(const [fx,fy,r=0] of (Array.isArray(focus[0])?focus:[focus])){
-    let margin=Math.min(640-Math.abs((fx-x)*z),360-Math.abs((fy-y)*z))-r*z
+    let margin=Math.min(width/2-Math.abs((fx-x)*z),height/2-Math.abs((fy-y)*z))-r*z
     if(!Number.isFinite(margin)||r<0||margin<(q.shot.margin??12))throw Error(q.shot.name+' crops focus at frame '+q.global)
    }
   }
@@ -68,10 +69,14 @@ function direct(plan){
  function draw(n){
   const q=locate(n),a=frame(n,plan.cast)
   a.local(()=>{
-   g.clearRect(0,0,1280,720)
-   a.rect(0,0,1280,720,plan.paper??'#fff4d6')
+   g.clearRect(0,0,width,height)
+   a.rect(0,0,width,height,plan.paper??'#fff4d6')
    a.cam(...lens(q),()=>q.shot.draw(a,q))
    if(q.shot.overlay)q.shot.overlay(a,q)
+   if(plan.subtitleStyle){
+    const cue=captions.find(([s,e],i)=>s<=n/fps&&n/fps<(captions[i+1]?.[0]-e<.5/fps?captions[i+1][0]:e))
+    if(cue)require('./subtitles.cjs').paint(a,cue[2],plan.subtitleStyle)
+   }
   })
   return c
  }
@@ -91,7 +96,7 @@ function direct(plan){
   if(index(start)>=index(end)||index(end)>frames||!text?.trim()||(i&&index(arr[i-1][1])>index(start)))throw Error('Invalid caption '+(i+1))
   return [start,end,text]
  })
- return {frames,duration:frames/fps,shots,locate,draw,check,warnings,captions,score:{frames,cues:audio}}
+ return {width:c.width,height:c.height,frames,duration:frames/fps,shots,locate,draw,check,warnings,captions,score:{frames,cues:audio}}
 }
 module.exports={direct,words,index,fps}
 
