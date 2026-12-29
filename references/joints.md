@@ -1,5 +1,7 @@
 # Directing connected limbs
 
+For new shots, start with [whole-body movement](movement.md). Version 1.3 uses the new timing by default. Set `motion:'1.2'` on an actor, performer or hound to match this earlier study.
+
 Use the joined silhouette for speaking characters. Block the shoulder and the target first. Let the elbow carry the hand between them. Open the fingers over the approach, then hold long enough to read the result. For a background figure, try a rounded sleeve. Use one style consistently within a shot.
 
 ```js

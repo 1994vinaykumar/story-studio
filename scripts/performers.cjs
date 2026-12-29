@@ -1,6 +1,8 @@
 'use strict'
 // Body-local +x faces the partner. All floor anchors use logical stage units.
 // The cast is data. A scene can replace any styling field without forking geometry.
+const royal=require('./ensemble.cjs')
+const {current}=require('./moving.cjs')
 const joint=require('./joints.cjs')
 const {lids,stride}=require('./motion.cjs')
 const {sin,cos,PI,atan2}=Math
@@ -36,6 +38,7 @@ function gait(x,z,dir,walk,animal=false){
  swing:sin(clamp(progress)*steps*PI)}
 }
 function dogPose(x,y,z,o={}){
+ if(current(o))return royal.dog(x,y,z,o)
  const {dir=1,tilt=0,sit=0,settle=0}=o
  const p=gait(x,z,dir,o.walk,true)
  const hx=46-16*sit,hy=-136+sit*6+settle*8-p.bob
@@ -144,23 +147,34 @@ function bind(a,wardrobe={}){
  }
  function perform(x,y,z,key='sovereign',o={}){
   const {dir=1,lean=0,drop=0,palm=0,offer=0,heart=0,touch,reach=touch?1:0}=o
-  const p=gait(x,z,dir,o.walk),c=style(key,o.style)
+  const live=current(o),p=live?royal.gait(x,z,dir,o.walk,false):gait(x,z,dir,o.walk),c=style(key,o.style)
   if(!c.robe)throw Error('Unknown performer '+key)
   const mode=joint.mode(o)
-  if(mode!=='classic'&&o.walk)p.swing=joint.counter(p.contact.map(f=>[f.x,f.lift/z]),dir,z)
-  const top=drop-p.bob+1.5*sin(n/13+c.phase),side=lean
+  if(!live&&mode!=='classic'&&o.walk)p.swing=joint.counter(p.contact.map(f=>[f.x,f.lift/z]),dir,z)
+  const top=drop-p.bob+1.5*sin(n/13+c.phase),side=lean+(live?155*p.step.lean+9*p.step.turn:0)
   const {robe,shade,skin}=c
-  let wx=touch?90:-82+44*p.swing,wy=-106+top,ang=0
+  const moveBy=live?p.step.move:0
+  let wx=touch?90:-82+73*moveBy+(live?91:44)*p.swing,wy=-106+top-22*moveBy*p.swing**2,ang=0
   function move(v,X,Y,A){wx=lerp(wx,X,v);wy=lerp(wy,Y,v);ang=lerp(ang,A,v)}
   move(offer,135,-174+top,-.12)
   move(heart,7,-187+top,-.85)
   move(palm,132,-254+top,-.18)
-  if(touch)move(reach,(touch.x-p.center)*dir/z,(touch.y-y)/z,dir*touch.angle)
+  if(touch)move(reach,(touch.x-p.center)*dir/z,(touch.y-y)/z,dir*(touch.angle??0))
   if(touch){wy-=90*sin(reach*PI);wx-=16*sin(reach*PI)}
+  if(live&&!touch){
+   wy+=21*sin(PI*clamp(palm+offer+heart))
+   wx+=16*sin(PI*clamp(palm+offer+heart))
+  }
   function arm(back){
    const swap=touch?1:0
    const sx=side+(back?51:-60)*(1-2*swap),sy=-221+top+(back?0:reach*19)
    const X=back?(82-44*p.swing)*(1-2*swap):wx,Y=back?-113+top:wy
+   if(live){
+    const sign=(1-2*swap)
+    const root=[sx+sign*(back?-31:29)*moveBy,sy+(back?-4:4)*p.swing]
+    const end=back?[(82-49*moveBy-89*p.swing)*sign,Y-23*p.swing**2]:[X,Y]
+    return royal.dressArm(a,c,o,back,root,end,mode,p)
+   }
    const cx=back?98*(1-2*swap):touch?side+lerp(99,112,reach):lerp(-97,32,Math.min(1,palm+offer)),cy=back?-148+top:lerp(-77,touch?-239:-126,Math.min(1,palm+heart+reach))+top
    const len=Math.hypot(sx-cx,sy-cy)+Math.hypot(cx-X,cy-Y)
    const f=Math.min(.58,(touch&&!back?31:51)/len),U=lerp(sx,cx,f),V=lerp(sy,cy,f),A=lerp(cx,X,f),B=lerp(cy,Y,f)
@@ -213,8 +227,12 @@ function bind(a,wardrobe={}){
   }
   at(p.center,y,z,0,()=>flip(dir,()=>{
    ell(0,2,112,12,'#16466a36')
-   p.contact.forEach(({x,lift},i)=>{
+   // Leg zero counters the visible arm and must cross in front.
+   const order=live?[1,0]:[0,1]
+   order.forEach(i=>{
+    const {x,lift}=p.contact[i]
     const X=dir*(x-p.center)/z,Y=-lift/z,d=i?1:-1
+    if(live)return royal.dressLeg(a,p,i,X,Y,top,skin)
     const leg=mode==='classic'?'M'+(22*d)+' -109Q'+(X+lift/z*.61)+' -65 '+X+' '+(Y-16):joint.leg(22*d,-109+top*.5,X,Y-16,1,1,lift/z)
     pen(leg,ink,31);pen(leg,skin,24)
     at(X,Y,1,mode==='classic'?0:joint.roll(lift/z,X-22*d),()=>{
@@ -240,7 +258,7 @@ function bind(a,wardrobe={}){
     },1-top/186)
    })
    arm(false)
-   at(side,-319+top,c.headScale??1,0,()=>head(key,o))
+   at(side,-319+top,c.headScale??1,0,()=>head(key,live?{...o,tilt:(o.tilt??0)+p.step.nod-.44*p.step.lean}:o))
   }))
   return {...p,head:[p.center+dir*z*side,y+z*(-319+top)],hand:{x:p.center+dir*z*wx,y:y+z*wy,angle:dir*ang}}
  }
@@ -249,6 +267,8 @@ function bind(a,wardrobe={}){
   const c=style(o.key??'companion',o.style),{fur,bib,shadow}=c
   const p=dogPose(x,y,z,o),lid=close(c,o)
   at(p.center,y,z,0,()=>flip(dir,()=>{
+   if(current(o))royal.canineBody(a,p,c,o,n,z,dir)
+   else{
    ell(0,1,106,10,'#16466a38')
    at(-66,-66+sit*26,1,sin(n*.31)*.39*wag-.1,()=>{
     P('M14 14Q-52 23 -65 -56Q-29 -19 12 -16Z',fur)
@@ -269,8 +289,9 @@ function bind(a,wardrobe={}){
     ell(36,1,34,40,bib)
     if(sit>.08){ell(-45,9,28,29,fur);pen('M-48 -13Q-14 -12 -24 31',shadow,2.6)}
    })
-   at(p.hx,p.hy,1,tilt,()=>{
-    for(let d of [-1,1])at(42*d,-35,d,(o.ears?.[d===-1?0:1]??ear)*d*.43,()=>{
+   }
+   at(p.hx,p.hy,1,p.angle??tilt,()=>{
+    for(let d of [-1,1])at(42*d,-35,d,(o.ears?.[d===-1?0:1]??ear)*d*.43+(p.jump?.flight??0)*-.52+(p.step?.nod??0)*2,()=>{
      P('M-30 5 Q-5 -47 15 -61Q24 -71 22 -51 L21 21Z',fur)
      path('M-13 -11L14 -47L13 3Z','#ffb594')
     },1)
@@ -278,7 +299,7 @@ function bind(a,wardrobe={}){
     const m=turn*19
     at(m,dy*8,1,0,()=>{
      for(let d of [-1,1]){
-      const X=d*(28-3*turn),Y=-8
+      const X=d*(28-3*(current(o)?Math.abs(turn):turn)),Y=-8
       const h=(1-lid)*9.8
       at(X,Y,1,d*.18-d*ear*.35,()=>ell(0,-18,9,3.8,bib))
       if(h>2){
@@ -292,6 +313,7 @@ function bind(a,wardrobe={}){
       ell(0,1,36,24,bib)
       P('M-14 -6Q-13 -16 2 -15Q16 -15 15 -7Q11 2 2 3Q-8 3 -14 -6Z',ink,1)
       ell(5,-11,4,1.8,'#956868')
+      if(o.jaw>.01)ell(0,10,16,14*o.jaw,'#813338',ink,2)
       if(tongue>.04)at(1,9,1,0,()=>P('M-9 0Q-11 19 0 19Q12 19 9 0Z','#ff8580',2.5),tongue)
       pen('M1 2V7Q-6 15 -15 8M1 7Q10 15 17 7',ink,2.8)
      })

@@ -1,5 +1,6 @@
 'use strict'
 // Art is evaluated on a shared HD canvas. Frame-local functions never retain pose state.
+const flow=require('./moving.cjs')
 const joint=require('./joints.cjs')
 const fs=require('node:fs')
 const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas')
@@ -66,10 +67,14 @@ function pose(opt={}){
  const {wave=0,reach=0,scope=0,point=false,hand}=opt
  const raise=clamp(wave)**2*(3-2*clamp(wave)),a=Math.sin((opt.time??0)*9.2)
  const [hx,hy]=hand??(point?[166,101]:[89+raise*(42+20*a)+reach*47+scope*105,206-raise*(215+7*Math.cos((opt.time??0)*8))-reach*74-scope*191])
+ if(flow.current(opt)&&flow.free(opt)&&!opt.elbow){
+  const {end:[hx,hy],elbow,angle}=flow.gesture(opt)
+  return {hx,hy,elbow,angle,open:opt.open??raise>.42}
+ }
  const swing=opt.swing??0
  const free=!hand&&!point&&!opt.hold&&!opt.instrument&&!opt.perch&&!reach&&!scope
  const shift=free?swing*(1-raise):0
- return {hx:hx+shift*51,hy:hy-12*shift**2,angle:opt.angle??raise*(.18+a*.36),open:opt.open??raise>.42,
+ return {hx:hx+shift*51,hy:hy-12*shift**2+(flow.current(opt)&&!hand&&!point&&!scope&&!opt.hold&&!opt.instrument&&!opt.perch?(18+1.65*sin((opt.time??0)*3+1))*(1-clamp(reach)):0),angle:opt.angle??raise*(.18+a*.36),open:opt.open??raise>.42,
   elbow:opt.elbow??(point?[97,167]:[113+shift*28+49*raise+35*scope,178-59*raise-26*scope])}
 }
 function anchor(x,y,z,o){
@@ -343,10 +348,14 @@ function drawActor(x,y,z,j,opt,costume){
   }
   joint.hand(api,X,Y,angle,skin,K,P,spread,front&&point,front&&opt.perch,front&&opt.angle!=null&&!opt.hold?opt.angle:0)
  }
- if(mode==='classic'){
+ const live=flow.current(opt)
+ const torso=flow.body(opt)
+ if(live)flow.rigArm(api,opt,null,cast[j],true,mode==='none')
+ else if(mode==='classic'){
  sleeve(j,-47,121,-76,174,-43,222)
  palm(-43,226,0,j)
  }else arm(-47,121,-83-26*s,174,-61-49*s,222-14*s*s,false)
+ function bodyArt(){
  path('M-38 92Q-68 100 -65 243H73Q74 99 36 91L29 80H-29Z',coat,K,4)
  path('M-38 96Q-38 195 -14 241L-63 241Q-66 133 -38 96Z',shade)
  rect(-20,45,53,65,skin,12,K,2)
@@ -360,11 +369,17 @@ function drawActor(x,y,z,j,opt,costume){
  line(21,149,21,238,shade,3);rep(3,i=>dot(31,171+i*26,4,Y))
  }
  if(costume) local(()=>costume(api,opt))
- const rot=((opt.tilt??0)+.025*sin(r*3))*(1-scope)
- face(j,4,breath*(1-scope),1,1,{...opt,tilt:rot,blink:blink*(1-scope),wind,wink:scope>.7||opt.wink})
+ const rot=((opt.tilt??0)+.025*sin(r*3)+(live?torso.motion.head:0))*(1-scope)
+ const drawHead=()=>face(j,4,breath*(1-scope),1,1,{...opt,tilt:rot,blink:blink*(1-scope),wind,wink:scope>.7||opt.wink})
+ if(live)at(0,0,1/torso.width,0,drawHead,1)
+ else drawHead()
+ }
+ if(live)at(0,211,torso.width,torso.tilt,()=>at(0,-211,1,0,bodyArt),1)
+ else bodyArt()
  const {hx,hy,angle,open,elbow}=pose(opt)
  if(scope>0||opt.instrument)at(63,hy-15,1,0,()=>telescope(Math.max(140,opt.len??175)))
- if(mode!=='classic')arm(48,116,...elbow,hx,hy,true)
+ if(live)flow.rigArm(api,opt,{hx,hy,angle,open,elbow},cast[j],false,mode==='none')
+ else if(mode!=='classic')arm(48,116,...elbow,hx,hy,true)
  else if(point){
  sleeve(j,48,124,97,167,159,107)
  palm(166,101,-.35,j)
@@ -390,6 +405,7 @@ function telescope(len){
 
 // Full body. The support shoe stays in stage coordinates during a stride.
 function walk(key,from,to,ground,z,progress,steps=6,options={}){
+ if(flow.current(options))return flow.walk(api,rig,wardrobe,key,from,to,ground,z,progress,steps,options)
  const {x,feet}=stride(from,to,progress,steps),dir=options.dir??(to<from?-1:1)
  const y=ground-z*(409+Math.max(...feet.map(f=>f[1]))*.23)
  const {colors}=rig(key,wardrobe)
@@ -998,6 +1014,7 @@ function carry(left,right,x,y,draw,{span=129,z=1.65,faceY=292,spread=384}={}){
  const api={t,n,c,g,width,height,dockSign,finish,message,wipe,carry,local,at,flip,cam,fade,grad,mask,clip,circ,rect,title,line,ell,dot,path,pen,poly,spark,
   colors:{ink:K,dark:D,paper:W,cream:P,gold:Y,lemon:H,red:R,berry:V,blue:B,teal:T,mint:M,wood:O,oak:A},
   sm,lin,pop,mix,rand,rep,both,actor,walk,anchor,pose,rig,gait,
+  present:require('./balance.cjs').present,accent:require('./balance.cjs').accent,throwPose:require("./balance.cjs").throwPose,flight:require("./balance.cjs").flight,
   sky,cloud,hill,pine,bush,water,house,village,lightHouse,distant,bay,field,grass,leaf,flutter,bunting,gull,
   ring,ferry,deck,pier,passengers,quill,plank,clock,pass,sign,kite,sock,mill,envelope,seal,bag,horse,gallop,
   signal,tower,telescopeAt,bug,oranges,levers,optics,through,divide,lineup,route,travel,atlas,relay}

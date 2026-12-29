@@ -92,11 +92,13 @@ function direct(plan){
  }
  for(const cue of plan.sound??[])audio.push(cue)
  for(const [pos] of audio)if(index(pos)>=frames)throw Error('Sound beyond end of film')
+ if(plan.stereo!=null&&(typeof plan.stereo!=='function'||audio.length))
+  throw Error('Use one finished stereo mix or a list of individual sound cues')
  const captions=(plan.captions??[]).map(([start,end,text],i,arr)=>{
   if(index(start)>=index(end)||index(end)>frames||!text?.trim()||(i&&index(arr[i-1][1])>index(start)))throw Error('Invalid caption '+(i+1))
   return [start,end,text]
  })
- return {width:c.width,height:c.height,frames,duration:frames/fps,shots,locate,draw,check,warnings,captions,score:{frames,cues:audio}}
+ return {width:c.width,height:c.height,frames,duration:frames/fps,shots,locate,draw,check,warnings,captions,stereo:plan.stereo,score:{frames,cues:audio}}
 }
 module.exports={direct,words,index,fps}
 

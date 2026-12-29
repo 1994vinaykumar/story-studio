@@ -37,7 +37,12 @@ async function render(film,out,voice,python,picture=false){
  let ff
  try{
   let audio=[]
-  if(!picture&&(voice||film.score.cues.length)){
+  if(!picture&&film.stereo&&!voice){
+   const track=path.join(dir,'mix.wav')
+   fs.writeFileSync(track,require('./stereo.cjs').stereo(film.stereo,film.frames))
+   audio=['-i',track]
+  }else if(!picture&&(voice||film.score.cues.length)){
+   if(film.stereo)console.warn('Using the supplied narration in place of the example mix.')
    const track=path.join(dir,'mix.wav'),score=path.join(dir,'score.json')
    fs.writeFileSync(score,JSON.stringify(film.score))
    run(python||require('./python.cjs')(),[path.join(__dirname,'sound.py'),score,track,...(voice?[path.resolve(voice)]:[])])
@@ -94,6 +99,7 @@ async function main(args){
   return render(film,out,undefined,undefined,true)
  }
  if(mode==='render')return render(film,out,voice)
+ if(mode==='score'&&film.stereo)throw Error('The plan supplies a finished PCM mix. Use the mix generator to export its WAV.')
  if(mode==='score')return fs.writeFileSync(out,JSON.stringify(film.score,null,2),{flag:'wx'})
  proof(film,out,mode==='edges')
 }

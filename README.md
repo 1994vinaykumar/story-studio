@@ -1,16 +1,28 @@
-# Story Studio 1.2
+# Story Studio 1.3
 
 Story Studio is a free, MIT-licensed animation skill for Codex and Claude Code. Turn a story into an editable shot plan, direct the characters and camera, then render a landscape or portrait MP4 on your computer. The included examples run without an AI account or paid video API.
 
 **[Set up Claude Code or Codex](#claude-code-and-codex)** · **[Render the first example](#install-and-render-your-first-film)**
 
-**[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/story-studio-v1.2.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#joints)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.2.0)
+**[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/story-studio-v1.3.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#movement)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.3.0)
 
-## Watch the hands and feet
+## Movement in 1.3
+
+[![Story Studio 1.2 and 1.3 waving side by side](demos/Motion-Comparison.jpg)](https://1994vinaykumar.github.io/story-studio/#movement)
+
+**[Watch the 11-second comparison](https://1994vinaykumar.github.io/story-studio/#movement)** · [Download the comparison](https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/Motion-Comparison.mp4) · [Watch Fetch](https://1994vinaykumar.github.io/story-studio/#fetch) · [Movement guide](references/movement.md)
+
+The earlier version is on the left. Watch the weight change as a foot lands, the elbow travel before the wrist and the dog's diagonal footfalls. The same movement is available to new actors, costumed performers and animal companions. For a presenter, use `a.present` to time the glance, open palm and return to a word or pause. Previous releases remain available.
+
+[![A girl throws a ball to a dog by the sea](demos/Fetch.jpg)](https://1994vinaykumar.github.io/story-studio/#fetch)
+
+*Fetch* follows an invitation, a throw, a leap and the return. Its [editable seven-shot plan](examples/fetch.cjs) includes an original stereo mix. After [setup](#install-and-render-your-first-film), run `node scripts/studio.cjs render examples/fetch.cjs fetch.mp4` or [download the finished MP4](https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/Fetch.mp4). The [library](https://1994vinaykumar.github.io/story-studio/Catalogue.html) has 107 cards, 49 motion previews and 15 playable cues.
+
+## Hands and feet in 1.2
 
 [![Original, rounded sleeve and joined wrist](demos/Joint-Study.jpg)](https://1994vinaykumar.github.io/story-studio/#joints)
 
-**New in 1.2** · Watch a wave, open palm, key grip, stride, landing and trot in [18 seconds](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/Joint-Study.mp4). Joined hands follow the forearm and open as the character gestures. Free arms swing with the stride. Knees and paws bend above planted contacts. Choose rounded sleeves for simple silhouettes or classic drawing to match older footage. The updated library contains 102 cards.
+Watch a wave, open palm, key grip, stride, landing and trot in [18 seconds](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/Joint-Study.mp4). Joined hands follow the forearm and open as the character gestures. Free arms swing with the stride. Knees and paws bend above planted contacts. Choose rounded sleeves for simple silhouettes or classic drawing to match older footage. The 1.2 library contained 102 cards.
 
 [Posing guide](references/joints.md) · [Editable comparison](examples/joints.cjs) · [Tests](scripts/joints.test.cjs)
 
@@ -47,15 +59,15 @@ Story Studio is a free, MIT-licensed animation skill for Codex and Claude Code. 
 
 Choose **Story Studio** when the story needs several connected shots, a precise relationship to a voice take, or a diagram that changes with the explanation. Choose **[Story Puppet](https://github.com/1994vinaykumar/story-puppet)** for a compact performance study or to keep working with its existing rigs and scenes. Both support hand-drawn vector artwork, expressive acting, contact checks and local rendering.
 
-| Decision | [Story Puppet 2.0](https://github.com/1994vinaykumar/story-puppet/releases/tag/v2.0.0) | Story Studio 1.1 |
+| Decision | [Story Puppet 2.2](https://github.com/1994vinaykumar/story-puppet/releases/tag/v2.2.0) | Story Studio 1.3 |
 |---|---|---|
 | Starting point | Pick a named scene such as Hatchling, then adapt its poses, props and camera. | Write a sequence of shots with end times, focal points, camera moves and sound cues. |
 | Character work | Classic, court and modern rigs demonstrate lifts, walks and reactions. | Use the original ten actors or the new full-body performers and companion. Direct each character’s gaze, gestures and contacts. |
-| Editing | The published examples are five or ten seconds each. | The last shot sets the film length. Cuts can follow word timestamps and continuous narration. |
+| Editing | Edit a named scene or assemble timed layouts as in Pixel Post. | The last shot sets the film length. Cuts can follow word timestamps and continuous narration. |
 | Sound | Generate companion effects for specific scenes or supply a track. | Sequence music and effects alongside the action, lower the bed under speech and add switchable captions. |
-| Reuse | Study a working scene and adapt its source. | Search 98 cards, preview 40 movements, audition 15 cues and copy an example into a shot. |
+| Reuse | Search 160 entries, preview gestures and adapt a scene. | Search 107 cards, preview 49 movements, audition 15 cues and copy an example into a shot. |
 
-The comparison video uses the Story Puppet 2.1 demo build. The table links to the published 2.0 release. Story Studio is a separate repository and skill. Both can be installed together. Keep existing Story Puppet projects in their original folder. To adapt one, preserve its timing and contact points, then rebuild a representative shot in the [Story Studio plan format](references/production.md). The two render commands and project formats differ.
+The earlier three-way comparison uses the Story Puppet 2.1 development build. Story Studio is a separate repository and skill. Both can be installed together. Keep existing Story Puppet projects in their original folder. To adapt one, preserve its timing and contact points, then rebuild a representative shot in the [Story Studio plan format](references/production.md). The two render commands and project formats differ.
 
 ## Claude Code and Codex
 
@@ -76,7 +88,7 @@ Alternatively, run `git clone https://github.com/1994vinaykumar/story-studio.git
 
 ## Install and render your first film
 
-1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/story-studio-v1.2.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
+1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/story-studio-v1.3.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
 2. Install **Node.js 22 or newer** with npm, **FFmpeg and ffprobe** with libx264 and AAC support, and **Python 3.9+** with NumPy. The renderer searches your PATH for Python with NumPy. Set `STUDIO_PYTHON` to choose an interpreter. Rebuilding the catalogue also needs FFmpeg with libmp3lame.
 3. Choose a [skill folder](#claude-code-and-codex) for your assistant. For terminal use, keep the folder anywhere.
 4. Open the `story-studio` directory in a terminal. Run these commands there. The examples write to fresh paths and refuse to overwrite a previous export.
@@ -136,6 +148,6 @@ A take that contains speech beyond the final frame needs a longer plan. Use the 
 
 ## Release and license
 
-[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.2.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/SHA256SUMS.txt) · [MIT license](LICENSE)
+[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.3.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/SHA256SUMS.txt) · [MIT license](LICENSE)
 
-Story Studio carries forward motion helpers from Story Puppet and retains the original attribution. The comparison is a finished demonstration with narration. The skill ZIP contains the reusable code, catalogue and example plans. The comparison project and source recordings are separate.
+Story Studio carries forward motion helpers from Story Puppet and retains the original attribution. The earlier Heaven or His Dog? comparison includes narration. The skill ZIP contains the reusable code, catalogue and example plans. The earlier comparison project and source recordings are separate.

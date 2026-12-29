@@ -3,9 +3,17 @@ name: story-studio
 description: Direct and render original illustrated 2D films, animated explainers and short stories from scripts, recorded narration or word cues. Use for Story Studio, cinematic vector animation, character acting, animal companions, portrait reels, cutaways, diagrams, sound cues or building reusable illustrations. Keep existing Story Puppet jobs in their requested workflow unless the user asks to switch.
 ---
 
-# Story Studio 1.2
+# Story Studio 1.3
 
 Deliver the requested cut with deliberate acting, editable artwork, synchronized sound and checks against the take. This skill runs independently. It does not require the original production, a particular reasoning setting, a paid voice service or a channel account.
+
+## Direct the whole body
+
+Use the [movement guide](references/movement.md) whenever a character enters, explains, reacts, reaches or makes contact. Mark what the character notices, which foot carries the weight and the exact frame of the action. Let the gaze lead, the chest turn, the elbow travel and the wrist settle last. Vary the range and timing for the character. Allow quiet holds. Avoid constant bobbing and identical loops on every line.
+
+Use the walking rig even for a stationary presentation so the feet stay on their marks. Try `node scripts/library.cjs --code answer` for a complete gesture. Keep a carried object in the grip until release. At each transfer, match the outgoing and incoming positions on the same frame. Review the opposite arm swing, lifted heel, landing, wrist, fingers and gaze in motion and on adjacent frames. Apply the same checks to custom drawings.
+
+After setup, run `node scripts/studio.cjs render examples/fetch.cjs fetch.mp4` to study the seven-shot *Fetch* example with stereo sound. It lasts 11 seconds at 30 fps. Build new performances around their own story and timing.
 
 ## Keep gestures connected
 

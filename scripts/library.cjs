@@ -14,6 +14,20 @@ for(const [i,id] of cast.entries()){
 }
 function group(key,rows){for(const row of rows)add(key,...row)}
 group('Acting',[
+ ['balance','Full-body walk','stride hips torso planting toe heel shoulder', (a,q)=>a.walk('runner',347,907,642,1.04,q.u,6,{look:.84,smile:.94})],
+ ['answer','From glance to gesture','presenter explain eyes timing weight shift anticipation follow through',(a,q)=>{
+   a.walk('guide',461,461,655,1.05,0,2,a.present(q.n,2,34))
+ }],
+ ['throw','Underarm throw','toss ball release grip wind up follow through',(a,q)=>{
+   const v=a.throwPose(q.n),r=a.throwPose(32)
+   a.walk('maker',367,367,619,1,q.u,2,{...v,hold:v.attached?b=>b.dot(0,0,26,'#e44832',b.colors.ink,3):undefined})
+   if(!v.attached)a.dot(...a.flight([367+r.weight+r.hand[0],210+r.drop+r.hand[1]],[975,517],q.n-32,27,172),26,'#e44832',a.colors.ink,3)
+ }],
+ ['leap','Crouch and land','jump stretch dog compression gravity landing',(a,q)=>a.hound(623,633,1.44,{jump:q.u,height:145,look:.55,tongue:.38})],
+ ['look-back','Over the shoulder','turn dog eye tracking ear reaction',(a,q)=>{
+   const v=q.pulse(.2,.66,1.21,1.92)
+   a.hound(602,617,2,{look:1-2*v,tilt:.38*v,ear:.62*v,turn:.7-1.7*v})
+ }],
  ['joined','Follow the forearm','wrist cuff wave elbow fingers joined', (a,q)=>a.actor(516,337,1.95,'guide',{hands:'joined',wave:q.ease(.1,1)})],
  ['rounded','Rounded sleeve','no hands mitten silhouette simple', (a,q)=>a.actor(516,337,1.95,'guide',{hands:'none',wave:q.ease(.1,1)})],
  ['footfall','From knee to heel','steps planted ankle sole swing counter walk', (a,q)=>a.walk('runner',330,950,653,1.14,q.u,6)],

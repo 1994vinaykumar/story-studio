@@ -1,6 +1,6 @@
 {
   "name": "story-studio",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Directed vector animation with reusable performers, sets, sound and frame-accurate editorial tools.",
   "engines": {
@@ -11,7 +11,8 @@
     "search": "node scripts/library.cjs",
     "catalogue": "node scripts/catalogue.cjs",
     "studio": "node scripts/studio.cjs",
-    "render": "node scripts/studio.cjs render"
+    "render": "node scripts/studio.cjs render",
+    "fetch-sound": "node scripts/fetch-sound.cjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1"

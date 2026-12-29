@@ -1,4 +1,4 @@
 interface:
   display_name: "Story Studio"
   short_description: "Animate expressive films, explainers and portrait reels"
-  default_prompt: "Use $story-studio to direct an original animated story with expressive acting, motivated cuts, clear staging and synchronized stereo sound."
+  default_prompt: "Use $story-studio to direct an original animated story with eye-led gestures, planted feet, motivated cuts, clear staging and synchronized stereo sound."
