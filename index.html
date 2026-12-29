@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Studio 1.3 · Movement</title>
-<meta name="description" content="Free 2D animation skill for Claude Code and Codex. Explore editable films and render MP4s locally.">
+<title>Story Studio 1.4 · Fetch</title>
+<meta name="description" content="Watch the same throw, wave and catch in Story Studio 1.3 and 1.4. Search the open-source library and download the skill to animate a story locally.">
+<meta property="og:title" content="Story Studio 1.4 · Fetch before and after">
+<meta property="og:image" content="https://1994vinaykumar.github.io/story-studio/demos/Fetch.jpg">
 <style>
 :root{--navy:#142f43;--teal:#076a64;--paper:#fbf7ed;--gold:#ffd065;--line:#d8dfd8}
 *{box-sizing:border-box}
@@ -57,33 +59,74 @@ main .links{margin-top:16px}.border{border-top:1px solid #ccd6ce;margin-top:32px
 #joints{margin-bottom:48px}#joints video{max-width:910px;margin-top:14px}
 #joints p{max-width:700px}
 @media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr);gap:32px}header .links{gap:12px}#movement{margin:23px 0}}
+
+#fetch-comparison{margin:32px auto 42px;scroll-margin:14px}
+#fetch-comparison .intro{margin:0 0 21px;align-items:flex-end}
+#fetch-comparison h1{font-size:clamp(36px,4.1vw,53px)}
+#fetch-comparison p{max-width:780px;line-height:1.45}
+#fetch-comparison .overline{font:750 13px/1.45 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+#side-by-side{aspect-ratio:40/13;width:100%;height:auto;object-fit:contain}
+.transport,.jump{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.transport{justify-content:space-between;padding:14px 0 18px;border-bottom:1px solid var(--line)}
+.jump button{cursor:pointer;background:white;border:1px solid #8bb2aa;border-radius:8px;color:var(--teal);font:650 15px/1.3 system-ui,sans-serif;padding:9px 13px}
+.jump button strong{font:540 13px ui-monospace,monospace;margin-right:6px}
+.jump button:hover,.jump button[aria-pressed=true]{background:#d8eee4;border-color:var(--teal)}
+.transport a{font-weight:650;font-size:15px}
+#fetch-comparison .notes{display:grid;gap:28px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.notes h2{font-size:23px;line-height:1.24;margin:0 0 7px}
+.notes p{color:#365268;font-size:16px}
+#fetch,#movement{scroll-margin-top:1rem}
+#fetch h2,#movement h2{font-size:24px;line-height:1.3;font-weight:700;margin:15px 0 7px}
+#movement{margin:0}
+#fetch p,#movement p{color:#345566}
+.pair{margin:0 0 42px}
+@media(max-width:820px){#fetch-comparison{margin-top:23px}#fetch-comparison .notes{grid-template-columns:1fr;gap:18px}.jump{gap:7px}.jump button{padding:8px 10px;font-size:14px}.transport{gap:14px}#side-by-side{border-radius:10px}.intro h1{letter-spacing:-.9px}#fetch-comparison .intro{gap:15px}.notes h2{font-size:22px}}
+@media(max-width:460px){.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.jump button{text-align:center}.jump button:last-child{grid-column:1/-1;text-align:center}.brand{font-size:23px}header .links{font-size:14px;gap:12px}.wrap{width:93%}}
 </style>
 </head>
 <body>
-<header><nav class="wrap">
- <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.3</small></span>
- <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.3.0/story-studio-v1.3.0.zip">Download skill ↓</a></div>
+<header><nav aria-label="Resources" class="wrap">
+ <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.4</small></span>
+ <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.4.0/story-studio-v1.4.0.zip">Download skill ↓</a></div>
 </nav></header>
 <main class="wrap">
- <section id="movement" aria-labelledby="new">
+ <section id="fetch-comparison" aria-labelledby="new">
   <div class="intro"><div>
-   <h1 id="new">A wave starts at the shoulder.</h1>
-   <p>Watch a character shift weight before a step, lead a wave with the elbow and let the hand follow. Try the same movements in your own shots.</p>
-  </div><a class="button" href="Catalogue.html">Explore 107 cards →</a></div>
-  <div class="pair">
-   <article>
-    <video controls playsinline preload="none" aria-label="Side by side, Studio 1.2 on the left and 1.3 on the right. Two walks, a wave and a puppy trot with instrumental backing." poster="demos/Motion-Comparison.jpg" src="demos/Motion-Comparison.mp4"></video>
-    <h2>Studio 1.2 and 1.3</h2>
-    <p>11 seconds · The new movement is on the right. Look for the bent knee, raised heel and opposite arm swing.</p>
-    <div class="links"><a download href="demos/Motion-Comparison.mp4">Save comparison ↓</a><a href="https://github.com/1994vinaykumar/story-studio/blob/main/references/movement.md">Movement guide</a></div>
-   </article>
-   <article id="fetch">
-    <video controls playsinline preload="none" aria-label="Fetch. A girl throws a ball on a seaside path. Her dog leaps, catches it and returns for a pat. Instrumental music and effects." poster="demos/Fetch.jpg" src="demos/Fetch.mp4"></video>
-    <h2>Fetch</h2>
-    <p>11 seconds · Follow the ball from the thrower's hand to the dog's mouth in seven shots with stereo sound.</p>
-    <div class="links"><a download href="demos/Fetch.mp4">Save Fetch ↓</a><a href="https://github.com/1994vinaykumar/story-studio/blob/main/examples/fetch.cjs">Edit the shot plan</a></div>
-   </article>
+   <p class="overline">Fetch &nbsp; / &nbsp; 11 seconds · 7 shots</p>
+   <h1 id="new">Watch the shoulder lead the throw.</h1>
+   <p>Compare Studio 1.3 on the left with 1.4 on the right. The timing and soundtrack stay the same. Watch how the arm bends and how much of the dog fits in the frame.</p>
+  </div><a class="button" href="Catalogue.html">Explore 110 cards →</a></div>
+  <video id="side-by-side" width="3840" height="1248" controls playsinline preload="none" aria-label="Fetch before and after. Story Studio 1.3 on the left and 1.4 on the right. A girl and her dog play by the sea. Music and effects, no dialogue." poster="demos/Fetch-Before-After.jpg" src="demos/Fetch-Before-After.mp4"></video>
+  <div class="transport">
+   <div class="jump" role="group" aria-label="Replay a moment in the comparison">
+    <button type="button" data-cue="108"><strong>3.6 s</strong>Throw</button>
+    <button type="button" data-cue="156"><strong>5.2 s</strong>Catch</button>
+    <button type="button" data-cue="226"><strong>7.5 s</strong>Wave</button>
+    <button type="button" data-cue="255"><strong>8.5 s</strong>Return</button>
+    <button type="button" id="slow" aria-pressed="false">Half speed</button>
+   </div>
+   <a download href="demos/Fetch-Before-After.mp4">Save comparison ↓</a>
   </div>
+  <div class="notes">
+   <article><h2>A turn before the throw</h2><p>The chest and <a href="Catalogue.html?q=shoulder">shoulder</a> start the motion. The other arm swings forward for balance as the ball travels back.</p></article>
+   <article><h2>A hand that follows through</h2><p>The <a href="Catalogue.html?q=elbow">elbow bends</a> while the grip stays on the ball. Watch the wrist trail the release and the palm follow the dog’s head at the end.</p></article>
+   <article><h2>Room for the whole dog</h2><p>Four <a href="Catalogue.html?q=framing">action shots</a> show 8.5% to 12.7% more width. The wave and the dog’s two reactions keep their close framing.</p></article>
+  </div>
+  <div class="links"><a href="https://github.com/1994vinaykumar/story-studio/blob/v1.4.0/references/arms-and-framing.md">Use these controls</a><a href="https://github.com/1994vinaykumar/story-studio/releases/tag/v1.4.0">Release notes</a><a href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.4.0/Catalogue.html">Save offline library ↓</a></div>
+ </section>
+ <section class="pair border" aria-label="More films">
+  <article id="fetch">
+   <video controls playsinline preload="none" aria-label="Fetch in Story Studio 1.4. The dog catches the ball and runs back for a pat. Music and effects." poster="demos/Fetch.jpg" src="demos/Fetch.mp4"></video>
+   <h2>Fetch · Studio 1.4</h2>
+   <p>Watch the full 1080p film on its own. The scene and its stereo soundtrack are included as editable examples in the skill.</p>
+   <div class="links"><a href="demos/Fetch.mp4" download>Save Fetch ↓</a><a href="https://github.com/1994vinaykumar/story-studio/blob/v1.4.0/examples/fetch.cjs">Edit the scene</a></div>
+  </article>
+  <article id="movement">
+   <video controls playsinline preload="none" aria-label="Earlier comparison of Studio 1.2 and 1.3" poster="demos/Motion-Comparison.jpg" src="demos/Motion-Comparison.mp4"></video>
+   <h2>Studio 1.2 and 1.3</h2>
+   <p>Compare the planted feet, the wave and the dog’s gait.</p>
+   <div class="links"><a href="demos/Motion-Comparison.mp4" download>Save earlier comparison ↓</a><a href="https://github.com/1994vinaykumar/story-studio/releases/tag/v1.3.0">Get 1.3</a></div>
+  </article>
  </section>
  <section id="joints" class="border">
   <h2>Studio 1.2 · Hands and feet</h2>
@@ -114,11 +157,23 @@ main .links{margin-top:16px}.border{border-top:1px solid #ccd6ce;margin-top:32px
  </section>
  <section class="border">
   <h2>Build your own scene</h2>
-  <p>Story Studio is a free, open-source 2D animation skill for Claude Code and Codex. Render locally with no paid video API. Browse 98 reusable entries, play 40 motion previews and listen to 15 sound cues. Copy an example into your project, then adapt the acting and timing.</p>
+  <p>Story Studio is a free, open-source 2D animation skill for Claude Code and Codex. Render locally with no paid video API. Browse 110 reusable entries, play 52 motion previews and listen to 15 sound cues. Copy an example into your project, then adapt the acting and timing.</p>
   <div class="links"><a class="button" href="Catalogue.html">Search the library →</a><a href="https://github.com/1994vinaykumar/story-studio#claude-code-and-codex">Set up Claude Code or Codex</a><a href="https://github.com/1994vinaykumar/story-studio#story-studio-or-story-puppet">Compare with Story Puppet</a></div>
  </section>
 </main>
 <script>
+const paired=document.getElementById('side-by-side')
+const speed=document.getElementById('slow')
+for(const cue of document.querySelectorAll('[data-cue]')){
+ cue.addEventListener('click',()=>{
+  paired.currentTime=Number(cue.dataset.cue)/30
+  paired.play().catch(()=>{})
+  if(paired.getBoundingClientRect().top<0)paired.scrollIntoView({block:'center'})
+ })
+}
+speed.addEventListener('click',()=>{paired.playbackRate=paired.playbackRate===.5?1:.5})
+paired.addEventListener('ratechange',()=>speed.setAttribute('aria-pressed',String(paired.playbackRate===.5)))
+
 const list=[
  ['comparison','Heaven or His Dog?','Heaven-or-His-Dog-Comparison','60.4 s · Comparison',document.getElementById('caption').textContent],
  ['finch','The Clockwork Finch','Clockwork-Finch','16 s · Acting','A sleepy mechanical bird gets a second chance at flight. Watch the gears turn and the moment its feet meet an open hand.'],
@@ -137,7 +192,7 @@ function choose(){
  const comparison=id==='comparison'
  el('headline').textContent=comparison?headline:'Four editable short films.'
  el('intro').textContent=comparison?summary:'Open a shot plan to see how the camera, acting and sound fit together. Choose the comparison for a tour of Story Studio 1.1.'
- document.title='Story Studio 1.3 · '+(list.some(v=>v[0]===location.hash.slice(1))?name:location.hash==='#fetch'?'Fetch':'Movement')
+ document.title='Story Studio 1.4 · '+(list.some(v=>v[0]===location.hash.slice(1))?name:location.hash==='#movement'?'Movement':'Fetch')
  el('beats').hidden=!comparison
  player.dataset.comparison=String(comparison)
  player.setAttribute('aria-label',name)

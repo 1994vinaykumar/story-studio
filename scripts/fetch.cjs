@@ -9,7 +9,13 @@ function pace(n,a,b,edge=8){
  const u=unit((n-a)/(b-a)),e=Math.min(.46,edge/(b-a))
  return (u<e?.5*u*u/e:u>1-e?1-e-.5*(1-u)**2/e:u-e/2)/(1-e)
 }
-function view(n){
+const {framing}=require('./framing.cjs')
+const shotPlan=[
+ [0,72,'walk',.10],[72,108,'reaction'],[108,156,'throw',.115],
+ [156,201,'catch',.085],[201,226,'reaction'],[226,255,'close'],
+ [255,330,'return',.11]
+]
+function originalView(n){
  if(n<72)return [519+154*pace(n,0,72),353,1.06]
  if(n<108)return [862-4*ease(n,72,108),445,2.02]
  if(n<156)return [642+240*ease(n,134,166),341,1.02]
@@ -18,6 +24,40 @@ function view(n){
  if(n<255)return [530,288,1.56]
  return [720-128*ease(n,255,310),365,1.16]
 }
+// Rehearse both extremes of each action in stage space. The ground,
+// ears and hand arc are all part of the shot. The lens stays steady.
+function stageView(n,kind){
+ const camera=originalView(n)
+ const focus=[]
+ if(kind==='walk'){
+  const x=124+319*pace(n,0,68)
+  const pet=457+318*pace(n,5,70)
+  camera[0]-=22*(1-ease(n,3,63))
+  focus.push([x-154,218,31],[x,592,32],[pet+84,513,55],[pet,590,33])
+ }
+ if(kind==='throw'){
+  const arm=lead(n,'studio').o
+  focus.push([mark,184,88],[mark,598,32],
+   [mark+arm.weight+arm.hand[0],floor-409+arm.drop+arm.hand[1],32],
+   [775+275*pace(n,131,159,5)+92,515,52])
+ }
+ if(kind==='catch'){
+  const d=dog(n)
+  const center=d.x+d.o.walk.distance*d.o.walk.progress
+  focus.push([center,584,36],[center+82,370,112])
+ }
+ if(kind==='return'){
+  camera[0]+=99*(1-ease(n,256,300))
+  const p=dog(n),center=p.x-p.o.walk.distance*p.o.walk.progress
+  focus.push([mark-104,183,67],[mark,595,32],[center+124,521,32],[center,590,33])
+ }
+ return {camera,focus}
+}
+const cameraTrack=shotPlan.flatMap(([start,end,kind,room])=>{
+ const samples=Array.from({length:end-start},(_,i)=>stageView(i+start,kind))
+ return framing(samples,{kind,room,bounds:[-1500,-560,3400,936]}).cameras
+})
+function view(n){return cameraTrack[n].slice()}
 function dog(n){
  let x=457,dir=1,distance=318,steps=7,progress=pace(n,5,70)
  const lookBack=pulse(n,51,66,129,138),track=pulse(n,141,160,175,194)
@@ -56,17 +96,20 @@ function lead(n,kind){
   blinks:[55,126,231,316],cue:43}
  if(n<108){
   o.hand=[(127+5*ready+29*ease(n,48,72)+5*bob/3)*k,(153-48*ready+bob+down-(small?409:0))*k]
-  o.elbow=[74*k,(188-15*ready-(small?409:0))*k]
+  // Follow the change of carrying shoulder, keeping the grip on one target.
+  const gait=sin(4*PI*pace(n,0,68)),raise=ease(n,64,99)
   o.lean=.06*pulse(n,49,70,89,107);o.drop=7*pulse(n,66,78,88,104)*k
-  o.grip=1;o.shoulder=[33*k,(121-(small?409:0))*k]
+  o.grip=1;o.shoulder=[(33+2*raise+7*gait)*k,(121+3*gait-5*pulse(n,68,84,89,105)-(small?409:0))*k]
+  o.chestTurn=.26+.38*gait
+  o.elbow=require('./arms.cjs').elbowTo(o.shoulder,o.hand,73*k,87*k)
  }else if(throwAt){
   const tilt=o.tilt
-  Object.assign(o,v);o.tilt+=tilt;o.hand[0]+=29*k*(1-ease(n,108,119))
-  if(small){o.hand[1]+=36*pulse(n,141,148,149,162);o.elbow[1]+=21*pulse(n,141,148,149,162)}
+  Object.assign(o,v);o.tilt+=tilt
  }else{
   o.wave=pulse(n,222,237,252,269)
   o.lean=.044*o.wave;o.weight=12*k*o.wave;o.drop=-6*k*o.wave
   o.tilt+=-.11*o.wave
+  o.chestTurn=.43*o.wave-.21*pulse(n,222,226,227,232)+.10*o.wave*sin(.275*n)
  }
  return {z,o,x0:124,x1:mark,u:pace(n,0,68),steps:4}
 }
@@ -92,10 +135,21 @@ function film(kind,petPose){
     const reach=ease(n,271,308),c=arrival.crown
     o.weight=19*reach/z;o.drop=29*reach/z;o.lean=.134*reach
     const rub=sin((n-308)*.33)*ease(n,306,312)
-    const tx=(c.x+9*rub-mark)/z-o.weight,ty=(c.y-floor-8-3*Math.abs(rub))/z-o.drop+(small?0:409)
-    o.hand=[mix(small?39:89,tx,reach),mix(small?-92:224,ty,reach)-67*4*reach*(1-reach)/z]
-    o.elbow=[mix(small?36:86,117/z,reach),mix(small?-139:166,ty+13/z,reach)]
-    o.open=.28*reach;o.wrist=.22*reach
+    const contact=ease(n,289,306)
+    // Approach the mark, then match the actual moving brow in its own
+    // tangent space. Do not reach for a dog that is still a stride away.
+    const dx=8*rub-4,dy=-9.5
+    const near=ease(n,293,308)
+    const x=c.x+dx*cos(c.angle)-dy*sin(c.angle)
+    const y=c.y+dx*sin(c.angle)+dy*cos(c.angle)
+    const tx=(mix(632,x,near)-mark)/z-o.weight,ty=(mix(388,y,near)-floor)/z-o.drop+(small?0:409)
+    o.hand=[mix(small?39:89,tx,reach),mix(small?-92:224,ty,reach)-42*4*reach*(1-reach)/z]
+    o.chestTurn=.58*reach+.075*rub
+    o.shoulderLift=.16*reach
+    o.flex=.37*reach
+    o.guide=[mix(small?31:67,104/z,reach),mix(small?-134:178,ty+3/z,reach)]
+    o.open=.36*reach;o.wrist=.16*reach
+    o.contact={amount:contact,angle:c.angle+.032*rub}
    }
    if(n>=255)a.pet(pet,n)
    const cast=a.walk(x0,x1,floor,z,u,steps,o)
@@ -110,4 +164,4 @@ function film(kind,petPose){
  }
  return {draw,from,to,mouth}
 }
-module.exports={film,view,dog,lead,pace,launch,catchAt}
+module.exports={film,view,originalView,shotPlan,stageView,dog,lead,pace,launch,catchAt}

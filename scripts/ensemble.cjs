@@ -1,6 +1,7 @@
 'use strict'
 const {mix,unit,smooth,rotate,travel,hinge,sole,trot,spring,pawContacts}=require('./balance.cjs')
 const {arm,bend}=require('./limbs.cjs')
+const {guided}=require('./arms.cjs')
 const {sin,cos,atan2,PI}=Math
 const gold='#ffbf25',ink='#362134'
 function gait(x,z,dir,walk,animal){
@@ -68,11 +69,13 @@ function dressArm(a,c,o,back,root,end,mode,p){
  const act=unit(raise+offer+heart+(back?0:reach))
  const ex=mix((x+sx)/2+side*(20-22*p.step.move),mix(sx,x,.46)-17,act)
  const ey=mix((y+sy)/2+12,Math.max(sy+54,y+26),act)
- const elbow=[ex,ey]
+ const options={upper:78,lower:90,flex:o.flex??(.24+.14*act),lift:7*act,advance:.05+.065*act}
+ const pose=guided(root,[ex,ey],end,options)
  if(!back&&touch){
   const theta=(o.dir??1)*(touch.angle??0)*reach
   const [dx,dy]=rotate([-17,-11],theta)
-  arm(a,{root,elbow:[mix(ex,sx+37,reach),mix(ey,sy+28,reach)],end:[x+dx,y+dy],angle:theta,hidden:true,coat:c.robe,skin:c.skin,band:gold,ink,short:true,width:22})
+  const target=guided(root,[mix(ex,sx+37,reach),mix(ey,sy+28,reach)],[x+dx,y+dy],options)
+  arm(a,{...target,angle:theta,hidden:true,coat:c.robe,skin:c.skin,band:gold,ink,short:true,width:22})
   a.at(x,y,1,theta,()=>{
    a.path('M-24 -22Q-8 -31 7 -21L24 -12Q33 -4 22 -1L-4 0L-24 -4Z',c.skin,ink,2.7)
    a.pen('M7 -8L22 -5M3 -13L21 -9','#b8623f',1.7)
@@ -80,9 +83,8 @@ function dressArm(a,c,o,back,root,end,mode,p){
   })
   return
  }
- const angle=atan2(y-ey,x-ex)
- const r=mix(angle,-.84,raise)
- arm(a,{root,elbow,end,angle:r,bend:-.77*raise+.19*offer,open:smooth(raise),offer,short:true,width:25,handScale:1.1,
+ const r=mix(pose.angle,-.84,raise)
+ arm(a,{...pose,angle:r,bend:-.77*raise+.19*offer,open:smooth(raise),offer,short:true,width:25,handScale:1.1,
   hidden:mode==='none',skin:c.skin,ink,band:gold,coat:back?c.shade:c.robe})
 }
 module.exports={gait,dog,canineBody,dressLeg,dressArm}

@@ -1,6 +1,6 @@
 {
   "name": "story-studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Directed vector animation with reusable performers, sets, sound and frame-accurate editorial tools.",
   "engines": {

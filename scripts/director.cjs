@@ -1,6 +1,7 @@
 'use strict'
 const {stage}=require('./art.cjs')
 const {reaction,beat,ramp}=require('./motion.cjs')
+const {framing,needsRoom,shotSpec}=require('./framing.cjs')
 const fps=30
 const index=t=>{
  if(!Number.isFinite(t)||t<0)throw RangeError('Invalid time '+t)
@@ -54,11 +55,22 @@ function direct(plan){
    }}
  }
  const resolve=(x,q)=>typeof x==='function'?x(q):x
+ const lenses=new Map()
+ for(const shot of shots){
+  const spec=shotSpec(shot,plan.framing)
+  if(!needsRoom(spec))continue
+  const samples=Array.from({length:shot.frames},(_,i)=>{
+   const q=locate(shot.start+i)
+   return {camera:resolve(shot.camera,q),focus:resolve(shot.focus,q)??[]}
+  })
+  try{lenses.set(shot,framing(samples,spec,[width,height]).cameras)}
+  catch(e){throw Error(shot.name+' — '+e.message)}
+ }
  function lens(q){
-  const [x,y,z]=resolve(q.shot.camera,q)??[width/2,height/2,1]
+  const [x,y,z]=lenses.get(q.shot)?.[q.n]??resolve(q.shot.camera,q)??[width/2,height/2,1]
   if(![x,y,z].every(Number.isFinite)||z<=0)throw Error('Invalid camera at '+q.global)
   const focus=resolve(q.shot.focus,q)
-  if(focus){
+  if(focus?.length){
    for(const [fx,fy,r=0] of (Array.isArray(focus[0])?focus:[focus])){
     let margin=Math.min(width/2-Math.abs((fx-x)*z),height/2-Math.abs((fy-y)*z))-r*z
     if(!Number.isFinite(margin)||r<0||margin<(q.shot.margin??12))throw Error(q.shot.name+' crops focus at frame '+q.global)
@@ -98,7 +110,7 @@ function direct(plan){
   if(index(start)>=index(end)||index(end)>frames||!text?.trim()||(i&&index(arr[i-1][1])>index(start)))throw Error('Invalid caption '+(i+1))
   return [start,end,text]
  })
- return {width:c.width,height:c.height,frames,duration:frames/fps,shots,locate,draw,check,warnings,captions,stereo:plan.stereo,score:{frames,cues:audio}}
+ return {width:c.width,height:c.height,frames,duration:frames/fps,shots,locate,lens:n=>lens(locate(n)),draw,check,warnings,captions,stereo:plan.stereo,score:{frames,cues:audio}}
 }
 module.exports={direct,words,index,fps}
 

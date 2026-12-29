@@ -82,26 +82,7 @@ function trot(distance,progress,steps=6){
 // frame 32. Draw a held prop while attached is true.
 function throwPose(n,style='studio'){
  if(!Number.isFinite(n))throw RangeError('Expected a local frame')
- const puppet=style==='puppet'
- const k=puppet?.63:1
- const motion=toss(n),{coil,follow,release,relax}=motion
- const wind=smooth((n-1)/18),sweep=unit((n-19)/22),theta=2.65-2.93*smooth(sweep)
- const collect=1-wind
- const a=[-18+51*collect+(puppet?48:65)*relax,121-8*follow]
- const b=[a[0]+73*cos(theta+.31),a[1]+73*sin(theta+.31)]
-
- const settle=smooth((n-38)/25),pre=windowed(n,4,22,6,11)
- const start=puppet?[62,263]:[89,224],el=puppet?[57,187]:[86,166]
- const key=(v,before,after)=>v*wind*(1-settle)+before*collect+after*settle
- const point=([x,y])=>puppet?[x*k,(y-409)*k]:[x,y]
- const phi=mix(-.865,theta-.24,wind)
- const hand=point([mix(mix(74,b[0],wind)+mix(89,87,wind)*cos(phi),start[0],settle),
-   mix(mix(173,b[1],wind)+mix(89,87,wind)*sin(phi),start[1],settle)-6*pre])
- const elbow=point([key(b[0],74,el[0]),key(b[1],173,el[1])])
- const shoulder=point(a)
- const far=point([mix(-70,-start[0]+(puppet?0:13),relax)+142*coil-46*follow,mix(222,puppet?263:224,relax)-65*coil-43*follow])
- return {hand,elbow,shoulder,far,weight:motion.weight*k,lean:motion.lean,drop:motion.drop*k,
-  tilt:motion.nod-.43*motion.lean,open:motion.open,grip:1-release,attached:n<=32,releaseFrame:32}
+ return require('./arms.cjs').throwMotion(n,style,toss(n))
 }
 function flight(from,to,age,duration,height){
  if(!(duration>0)||!Number.isFinite(duration)||!Number.isFinite(age)||!Number.isFinite(height))throw RangeError('Invalid arc')
@@ -153,7 +134,8 @@ function present(frame,cue=0,release=cue+42,kind='studio'){
  const arc=sin(PI*arm)
  const tx=k===1?89:62,ty=k===1?224:263
  const ex=k===1?86:57,ey=k===1?166:187
- return {n:frame,weight:k*(a.hip-b.hip),drop:k*(a.lift+b.lift),
+ return {n:frame,chestTurn:.50*arm+.34*(arm-lag),shoulderLift:.40*arm+.19*arc,
+  weight:k*(a.hip-b.hip),drop:k*(a.lift+b.lift),
   lean:a.lean-b.lean,tilt:a.nod-b.nod,look:a.look-b.look,open:unit(lag),
   wrist:-.13*lag,hand:[k*(tx+arm*(173-tx)+21*arc),k*(ty-base+(107-ty)*arm+11*arc-9*(lag-arm))],
   elbow:[k*(ex+arm*(101-ex)-9*arc),k*(ey-base+arm*(170-ey)+8*arc)]}

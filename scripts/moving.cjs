@@ -1,52 +1,38 @@
 'use strict'
 const {unit,smooth,mix,rotate,hinge,travel,sole,waveMotion}=require('./balance.cjs')
 const {arm,bend}=require('./limbs.cjs')
-const {cos,sin,atan2,hypot,abs}=Math
+const {abs}=Math
+const arms=require('./arms.cjs')
 const current=o=>o.motion!=='1.2'&&o.hands!=='classic'
 const rest={move:0,swing:0,turn:0,lean:0,nod:0,lag:0,phase:0}
 function body(o){
  const gait=o.step??rest,beat=smooth(o.wave??0),lift=unit(o.reach??0)
  const wave=waveMotion(o.wave,o.time)
  const tilt=(o.lean??0)+gait.lean+wave.chest+.045*lift
- const width=1-.12*gait.move
+ const line=arms.shoulderLine(o,gait,o.time??0)
+ const width=1-.12*gait.move-.034*abs(line.turn)
  const project=(x,y)=>{
-  const [u,v]=rotate([x*width,y-211],tilt)
+  const [u,v]=rotate([(x+line.shear*(y-211))*width,y-211+line.roll*x],tilt)
   return [u,v+211]
  }
- return {gait,tilt,width,project,beat,motion:wave}
+ return {gait,tilt,width,project,beat,motion:wave,line}
 }
 function free(o){
  return !o.hand&&!o.point&&!o.hold&&!o.instrument&&!o.perch&&!o.scope&&!o.reach
 }
 function gesture(o,back=false){
- const {beat,gait:g,project,tilt,motion}=body(o)
- const t=o.time??0,side=back?-1:1,s=g.swing*side
- const wave=back?0:beat
- const reach=unit(o.reach??0)
- const lift=back?0:motion.shoulder+8*reach+6*unit(o.scope??0)
- const start=project(side*(47-33*g.move)+12*s,120-5*g.turn*side-lift)
- const arc=sin(Math.PI*wave)
- const manual=(o.swing??0)*side*(1-wave)
- const swing=mix(side*(back?76:89),side*19+9,g.move)+s*105+7*g.lag*side+51*manual
- const rise=224-33*s*s-16*s+1.65*sin(t*3+side)-12*manual**2
- const ex=side*(back?84:86)*(1-g.move)+side*14*g.move+44*s-22*g.move+28*manual
- const ey=166-12*s*s+4*s
- const base=atan2(rise-ey,swing-ex)
- const theta=mix(base,motion.forearm,wave)
- const span=mix(hypot(swing-ex,rise-ey),94,wave)
- const bx=mix(ex,146,wave)+6*arc+(back?0:motion.elbowX),by=mix(ey,96,wave)+7*arc+(back?0:motion.elbowY)
- const end=project(bx+span*cos(theta),by+span*sin(theta))
- const elbow=project(bx,by)
- return {start,end,elbow,angle:theta+tilt,wave,motion}
+ const {gait,project,motion}=body(o)
+ const pose=arms.freeArm('studio',o,gait,o.time??0,project,back)
+ return {...pose,start:pose.root,motion}
 }
 function rigArm(a,o,pose,colors,back,hidden){
  const [skin,,, ,coat,shade]=colors
- const {start,end,elbow,angle,wave,motion}=gesture(o,back)
- let root=start,b=elbow,tip=end,r=angle,open=0,point=0,grip=0,hold,perch=false,bend=0
+ const {start,end,elbow,angle,wave,motion,wrist}=gesture(o,back)
+ let root=start,b=elbow,tip=end,r=angle,open=0,point=0,grip=0,hold,perch=false,bend=wrist
  if(back&&o.far){
   tip=o.far
-  b=[(root[0]+tip[0])*.5-24,(root[1]+tip[1])*.5+20]
-  r=atan2(tip[1]-b[1],tip[0]-b[0])
+  const pose=arms.reach(root,tip,{upper:69,lower:80,pole:-1,guide:[(root[0]+tip[0])*.5-24,(root[1]+tip[1])*.5+20],flex:.35})
+  root=pose.root;b=pose.elbow;r=pose.angle
  }
  if(!back){
   if(o.shoulder)root=o.shoulder
@@ -55,26 +41,19 @@ function rigArm(a,o,pose,colors,back,hidden){
   grip=o.grip??(o.hold||o.instrument||o.scope?1:0)
   if(o.hold)hold=()=>a.at(...tip,1,pose.angle,()=>o.hold(a,o))
   perch=!!o.perch
-  if(o.reach&&!o.hand&&!o.elbow&&!o.point&&!o.scope&&!o.instrument&&!o.hold&&!o.perch){
-   b=[mix(86,82,unit(o.reach)),mix(166,191,unit(o.reach))]
+  if(!free(o)||o.elbow){
    tip=[pose.hx,pose.hy]
-   r=atan2(tip[1]-b[1],tip[0]-b[0])
-  }else if(!free(o)||o.elbow){
-   tip=[pose.hx,pose.hy]
-   const dx=tip[0]-root[0],dy=tip[1]-root[1]
-   const mid=hinge(root,tip,77,-1,.83)
-   b=o.elbow??[Math.max(root[0]+23,mid[0]),mid[1]]
-   // Custom poles may be almost coincident with the target. Blend toward
-   // the larger shoulder vector before computing an orientation.
-   const d=hypot(tip[0]-b[0],tip[1]-b[1]),k=.12+.48*unit(1-d/44)
-   r=perch?0:atan2(tip[1]-b[1]+k*dy,tip[0]-b[0]+k*dx)
+   const guide=o.guide??(o.reach?[mix(67,82,unit(o.reach)),mix(178,191,unit(o.reach))]:undefined)
+   const target=arms.reach(root,tip,{upper:73,lower:87,pin:o.elbow,lock:!!o.shoulder,
+    guide,pole:o.pole??1,flex:o.flex??(guide?.47:.9),lift:7})
+   root=target.root;b=target.elbow;r=perch?0:target.angle
    if(o.point)r=-.46
    if(o.instrument||o.scope)r=mix(.25,-.7,unit(o.scope??0))
   }
-  bend=o.wrist??(o.hold?0:(o.angle??motion.wrist))
+  bend=o.wrist??(o.hold?0:(o.angle??wrist))
  }
  arm(a,{root,elbow:b,end:tip,angle:r,open,point,grip,hold,perch,bend,
-   handScale:1.09,hidden,skin,coat:back?shade:coat,band:'#fff2d4',ink:'#19293b'})
+   handScale:1.09,hidden,skin,contact:back?undefined:o.contact,coat:back?shade:coat,band:'#fff2d4',ink:'#19293b'})
 }
 function walk(a,rig,wardrobe,key,from,to,ground,z,progress,steps,o){
  const dir=o.dir??(to<from?-1:1)

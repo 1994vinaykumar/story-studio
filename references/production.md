@@ -1,5 +1,7 @@
 # Build a Story Studio film
 
+Search for `shoulder`, `elbow` or `framing` to try the new movement controls. The [framing guide](arms-and-framing.md) covers busy shots, fixed close-ups and hand contacts.
+
 Open `Catalogue.html` locally for illustrated cards, short motion previews and playable sound cues. A copied visual example goes inside a shot's draw function. A sound example goes on the shot as a property. Search works without loading the artwork.
 
 ```sh

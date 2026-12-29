@@ -14,6 +14,15 @@ for(const [i,id] of cast.entries()){
 }
 function group(key,rows){for(const row of rows)add(key,...row)}
 group('Acting',[
+ ['shoulder','Lead a wave from the shoulder','turn roll sleeve greeting lift lag wrist shoulder rotation',(a,q)=>{
+   const wave=q.pulse(.03,.57,1.37,1.96)
+   a.walk('guide',515,515,666,1.11,0,2,{wave,look:.8,smile:.9})
+ }],
+ ['elbow','Bend to a fixed grip','shoulder elbow flex reach guide contact grip cuff wrist',(a,q)=>{
+   const w=q.pulse(.03,.67,1.25,1.97)
+   a.actor(435,295,1.81,'maker',{look:1,dy:.68,hand:[160,138],guide:[78,183],flex:.65,
+    chestTurn:.68*w,shoulderLift:.53*w,lean:.08*w,hold:b=>b.key(0,0,1.2,.20)})
+ }],
  ['balance','Full-body walk','stride hips torso planting toe heel shoulder', (a,q)=>a.walk('runner',347,907,642,1.04,q.u,6,{look:.84,smile:.94})],
  ['answer','From glance to gesture','presenter explain eyes timing weight shift anticipation follow through',(a,q)=>{
    a.walk('guide',461,461,655,1.05,0,2,a.present(q.n,2,34))
@@ -111,6 +120,15 @@ group('Props',[
  ['ring','Life ring','life preserver ferry safety',a=>a.ring(640,358,5.9)]
 ])
 group('Direction',[
+ ['framing','Leave room for the action','framing camera busy wide action shot pan lens dog tail feet margin',(a,q)=>{
+   const v=a.framing([{camera:[640,360,1],focus:[[120,600,48],[1175,596,49]]}],'walk')
+   a.cam(...v.cameras[0],()=>{
+    a.rect(-200,-100,1680,980,'#c9eef0')
+    a.rect(-200,520,1680,360,'#ffdfab')
+    a.walk('runner',135,740,620,1.04,q.u,7,{look:.9})
+    a.hound(495,622,1.13,{walk:{distance:605,progress:q.u,steps:8},look:.82,tongue:.53})
+   })
+ }],
  ['through','Telescope view','pov circular mask detail close-up',(a,q)=>a.through(()=>a.bug(q.u))],
  ['split','Two places at once','split screen contrast parallel reply',(a,q)=>a.divide(q.ease(.2,.83),()=>a.field(),()=>a.bay())],
  ['atlas','Move the finish','geography paper island map travel route',(a,q)=>a.atlas(['WEST','EAST'],q.u,true)],

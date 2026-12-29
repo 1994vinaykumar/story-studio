@@ -356,9 +356,19 @@ function drawActor(x,y,z,j,opt,costume){
  palm(-43,226,0,j)
  }else arm(-47,121,-83-26*s,174,-61-49*s,222-14*s*s,false)
  function bodyArt(){
+ if(live){
+  const {roll,shear}=torso.line
+  g.save()
+  g.transform(1,roll,shear,1,-211*shear,0)
+ }
  path('M-38 92Q-68 100 -65 243H73Q74 99 36 91L29 80H-29Z',coat,K,4)
  path('M-38 96Q-38 195 -14 241L-63 241Q-66 133 -38 96Z',shade)
  rect(-20,45,53,65,skin,12,K,2)
+ if(live){
+  // The scarf and front seam travel across the chest as it turns.
+  const turn=torso.line.turn
+  g.transform(1-.045*Math.abs(turn),0,.025*turn,1,-11*turn,0)
+ }
  path('M-32 90L15 161L42 91Q12 131 -32 90Z',P)
  path('M-27 82L-50 100L-10 159L4 132L-5 128L14 112Z',shade,K,2)
  if(j===4){both(j=>{for(let i=0;i<3;i++)dot(17+j*20,169+i*25,5,Y,K,1.7)});pen('M47 106L65 108',Y,9)}
@@ -369,6 +379,7 @@ function drawActor(x,y,z,j,opt,costume){
  line(21,149,21,238,shade,3);rep(3,i=>dot(31,171+i*26,4,Y))
  }
  if(costume) local(()=>costume(api,opt))
+ if(live)g.restore()
  const rot=((opt.tilt??0)+.025*sin(r*3)+(live?torso.motion.head:0))*(1-scope)
  const drawHead=()=>face(j,4,breath*(1-scope),1,1,{...opt,tilt:rot,blink:blink*(1-scope),wind,wink:scope>.7||opt.wink})
  if(live)at(0,0,1/torso.width,0,drawHead,1)
@@ -1011,7 +1022,7 @@ function carry(left,right,x,y,draw,{span=129,z=1.65,faceY=292,spread=384}={}){
  return points
 }
 
- const api={t,n,c,g,width,height,dockSign,finish,message,wipe,carry,local,at,flip,cam,fade,grad,mask,clip,circ,rect,title,line,ell,dot,path,pen,poly,spark,
+ const api={t,n,c,g,width,height,framing:require('./framing.cjs').framing,arms:require('./arms.cjs'),dockSign,finish,message,wipe,carry,local,at,flip,cam,fade,grad,mask,clip,circ,rect,title,line,ell,dot,path,pen,poly,spark,
   colors:{ink:K,dark:D,paper:W,cream:P,gold:Y,lemon:H,red:R,berry:V,blue:B,teal:T,mint:M,wood:O,oak:A},
   sm,lin,pop,mix,rand,rep,both,actor,walk,anchor,pose,rig,gait,
   present:require('./balance.cjs').present,accent:require('./balance.cjs').accent,throwPose:require("./balance.cjs").throwPose,flight:require("./balance.cjs").flight,
