@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Studio 1.1 · Heaven or His Dog?</title>
+<title>Story Studio 1.2 · Heaven or His Dog?</title>
 <meta name="description" content="Free 2D animation skill for Claude Code and Codex. Explore editable films and render MP4s locally.">
 <style>
 :root{--navy:#142f43;--teal:#076a64;--paper:#fbf7ed;--gold:#ffd065;--line:#d8dfd8}
@@ -50,10 +50,16 @@ main .links{margin-top:16px}.border{border-top:1px solid #ccd6ce;margin-top:32px
 </head>
 <body>
 <header><nav class="wrap">
- <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.1</small></span>
- <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip">Download skill ↓</a></div>
+ <span class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="4" width="36" height="32" rx="8" fill="#ffcf60"/><path d="M16 11 29 20 16 29Z" fill="#162f41"/></svg>Story Studio <small>1.2</small></span>
+ <div class="links"><a href="Catalogue.html">Library</a><a href="https://github.com/1994vinaykumar/story-studio">GitHub</a><a class="button" href="https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/story-studio-v1.2.0.zip">Download skill ↓</a></div>
 </nav></header>
 <main class="wrap">
+ <section id="joints">
+  <h2>How a hand opens and a foot lands</h2>
+  <p>Compare the original, rounded sleeve and joined wrist. Then follow the key, shoes and paws. The new movement is on the right.</p>
+  <video controls playsinline preload="none" aria-label="Story Studio 1.2 motion comparison with on-screen labels and instrumental music" style="width:100%;height:auto;position:static;border-radius:16px" poster="demos/Joint-Study.jpg" src="demos/Joint-Study.mp4"></video>
+  <div class="links"><a href="demos/Joint-Study.mp4" download>Save video ↓</a><a href="https://github.com/1994vinaykumar/story-studio/blob/main/references/joints.md">Posing guide</a></div>
+ </section>
  <div class="intro"><div><h1 id="headline">One story, three performances.</h1><p id="intro">Watch the king glance down and the dog look up. Compare three versions of the same story, then explore four editable short films.</p><a href="https://github.com/1994vinaykumar/story-studio#claude-code-and-codex">Get the free skill for Claude Code and Codex →</a></div></div>
  <section class="screen" aria-label="Film player">
   <article>
@@ -100,7 +106,7 @@ function choose(){
  const comparison=id==='comparison'
  el('headline').textContent=comparison?headline:'Four editable short films.'
  el('intro').textContent=comparison?summary:'Open a shot plan to see how the camera, acting and sound fit together. Choose the comparison for a tour of Story Studio 1.1.'
- document.title='Story Studio 1.1 · '+name
+ document.title='Story Studio 1.2 · '+name
  el('beats').hidden=!comparison
  player.dataset.comparison=String(comparison)
  player.setAttribute('aria-label',name)

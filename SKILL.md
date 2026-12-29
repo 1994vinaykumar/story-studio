@@ -3,9 +3,13 @@ name: story-studio
 description: Direct and render original illustrated 2D films, animated explainers and short stories from scripts, recorded narration or word cues. Use for Story Studio, cinematic vector animation, character acting, animal companions, portrait reels, cutaways, diagrams, sound cues or building reusable illustrations. Keep existing Story Puppet jobs in their requested workflow unless the user asks to switch.
 ---
 
-# Story Studio 1.1
+# Story Studio 1.2
 
 Deliver the requested cut with deliberate acting, editable artwork, synchronized sound and checks against the take. This skill runs independently. It does not require the original production, a particular reasoning setting, a paid voice service or a channel account.
+
+## Keep gestures connected
+
+Use [joined limbs](references/joints.md) by default. Give each gesture a target, an approach and a readable hold. Use rounded sleeves for small background characters. Check shoulder, wrist, grip, knees, soles and paw contacts on the actual frames, including direction changes. Compare the [six motion examples](examples/joints.cjs) before changing a rig.
 
 ## Start from the story
 

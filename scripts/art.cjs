@@ -1,5 +1,6 @@
 'use strict'
 // Art is evaluated on a shared HD canvas. Frame-local functions never retain pose state.
+const joint=require('./joints.cjs')
 const fs=require('node:fs')
 const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas')
 const clamp=x=>Math.min(1,Math.max(0,x))
@@ -65,8 +66,11 @@ function pose(opt={}){
  const {wave=0,reach=0,scope=0,point=false,hand}=opt
  const raise=clamp(wave)**2*(3-2*clamp(wave)),a=Math.sin((opt.time??0)*9.2)
  const [hx,hy]=hand??(point?[166,101]:[89+raise*(42+20*a)+reach*47+scope*105,206-raise*(215+7*Math.cos((opt.time??0)*8))-reach*74-scope*191])
- return {hx,hy,angle:opt.angle??raise*(.18+a*.36),open:opt.open??raise>.42,
-  elbow:opt.elbow??(point?[97,167]:[113+49*raise+35*scope,178-59*raise-26*scope])}
+ const swing=opt.swing??0
+ const free=!hand&&!point&&!opt.hold&&!opt.instrument&&!opt.perch&&!reach&&!scope
+ const shift=free?swing*(1-raise):0
+ return {hx:hx+shift*51,hy:hy-12*shift**2,angle:opt.angle??raise*(.18+a*.36),open:opt.open??raise>.42,
+  elbow:opt.elbow??(point?[97,167]:[113+shift*28+49*raise+35*scope,178-59*raise-26*scope])}
 }
 function anchor(x,y,z,o){
  const {hx,hy}=pose(o)
@@ -312,8 +316,37 @@ function drawActor(x,y,z,j,opt,costume){
  const blink=opt.blink??lids(floor(r*30)%121,[34,108])
  const breath=sin(r*3.6)*1.9
  at(x,y,z,0,()=>flip(dir,()=>{
+ const mode=joint.mode(opt),s=opt.swing??0
+ function arm(sx,sy,cx,cy,X,Y,front){
+  let angle=joint.angle(X-cx,Y-cy,X-sx,Y-sy)
+  if(front&&wave&&!opt.elbow&&!opt.hand&&!point){
+   angle=joint.wave(wave,r)
+   cx=X-64*Math.cos(angle);cy=Y-64*Math.sin(angle)
+  }
+  if(front&&opt.perch)angle=0
+  const show=mode==='joined'
+  const d=show?18:0
+  const u=X-d*Math.cos(angle),v=Y-d*Math.sin(angle)
+  const curve='M'+sx+' '+sy+'Q'+cx+' '+cy+' '+u+' '+v
+  pen(curve,K,39);pen(curve,front?coat:shade,33)
+  if(!show)return
+  const spread=front?(opt.open==null?clamp(wave):Number(opt.open)):0
+  const rotation=front&&opt.hold?pose(opt).angle:0
+  if(front&&opt.hold)at(X,Y,1,rotation,()=>opt.hold(api,opt))
+  if(front&&opt.perch){
+   at(X,Y,1,0,()=>{
+    path("M-23 -13Q-4 -22 11 -17L48 -17Q65 -16 53 -5L41 2Q12 23 -21 12Z",skin,K,3)
+    pen("M17 4L44 -5M-11 -10Q-4 -1 8 -9",bl,2)
+    rect(-26,-16,11,32,P,4,K,2.6)
+   })
+   return
+  }
+  joint.hand(api,X,Y,angle,skin,K,P,spread,front&&point,front&&opt.perch,front&&opt.angle!=null&&!opt.hold?opt.angle:0)
+ }
+ if(mode==='classic'){
  sleeve(j,-47,121,-76,174,-43,222)
  palm(-43,226,0,j)
+ }else arm(-47,121,-83-26*s,174,-61-49*s,222-14*s*s,false)
  path('M-38 92Q-68 100 -65 243H73Q74 99 36 91L29 80H-29Z',coat,K,4)
  path('M-38 96Q-38 195 -14 241L-63 241Q-66 133 -38 96Z',shade)
  rect(-20,45,53,65,skin,12,K,2)
@@ -331,7 +364,8 @@ function drawActor(x,y,z,j,opt,costume){
  face(j,4,breath*(1-scope),1,1,{...opt,tilt:rot,blink:blink*(1-scope),wind,wink:scope>.7||opt.wink})
  const {hx,hy,angle,open,elbow}=pose(opt)
  if(scope>0||opt.instrument)at(63,hy-15,1,0,()=>telescope(Math.max(140,opt.len??175)))
- if(point){
+ if(mode!=='classic')arm(48,116,...elbow,hx,hy,true)
+ else if(point){
  sleeve(j,48,124,97,167,159,107)
  palm(166,101,-.35,j)
  line(168,98,193,77,K,14);line(168,98,193,77,skin,9)
@@ -363,14 +397,15 @@ function walk(key,from,to,ground,z,progress,steps=6,options={}){
  feet.forEach(([foot,lift],k)=>{
    const side=(k?1:-1)*dir,fx=foot+side*23*z,fy=ground-lift*z
    const h=x+side*z*30,hip=y+z*209,knee=(h+fx)/2+dir*(lift+4)*z
-   const leg='M'+h+' '+hip+'Q'+knee+' '+(hip+80*z)+' '+fx+' '+(fy-21*z)
+   const leg=options.hands==='classic'?'M'+h+' '+hip+'Q'+knee+' '+(hip+80*z)+' '+fx+' '+(fy-21*z):joint.leg(h,hip,fx,fy-23*z,dir,z,lift)
    pen(leg,K,48*z);pen(leg,k?D:'#1e384b',39*z)
-   at(fx,fy,z,0,()=>flip(dir,()=>{
+   at(fx,fy,z,options.hands==='classic'?0:dir*joint.roll(lift,(fx-h)*dir/z),()=>flip(dir,()=>{
     path('M-23 -39H19L22 -19Q52 -17 52 -3L49 0H-23Z',k?colors[5]:K,K,4)
     line(-21,-4,47,-4,A,4);line(-20,-29,18,-29,colors[6],5)
    }))
  })
- const hand=actor(x,y,z,key,{...options,dir})
+ const swing=options.hands==='classic'?0:joint.counter(feet,dir,z)
+ const hand=actor(x,y,z,key,{...options,dir,swing})
  return {x,y,feet,hand}
 }
 

@@ -14,6 +14,10 @@ for(const [i,id] of cast.entries()){
 }
 function group(key,rows){for(const row of rows)add(key,...row)}
 group('Acting',[
+ ['joined','Follow the forearm','wrist cuff wave elbow fingers joined', (a,q)=>a.actor(516,337,1.95,'guide',{hands:'joined',wave:q.ease(.1,1)})],
+ ['rounded','Rounded sleeve','no hands mitten silhouette simple', (a,q)=>a.actor(516,337,1.95,'guide',{hands:'none',wave:q.ease(.1,1)})],
+ ['footfall','From knee to heel','steps planted ankle sole swing counter walk', (a,q)=>a.walk('runner',330,950,653,1.14,q.u,6)],
+ ['paws','Bending paws','animal trot dog bent legs feet knee', (a,q)=>a.hound(340,553,1.6,{walk:{distance:580,steps:6,progress:q.u}})],
  ['optical','Looking through glass','telescope sightline scope wink raise', (a,q)=>{a.field();a.actor(321,312,2.08,'guide',{instrument:true,scope:q.ease(0,.5),len:230})}],
  ['greeting','Returning a wave','two shots split response hand', (a,q)=>a.divide(1,()=>{a.field();a.actor(253,310,1.9,'guide',{wave:q.ease(0,.55)})},()=>{a.bay();a.actor(1020,325,1.9,'captain',{dir:-1,wave:q.ease(.4,1.1)})})],
  ['reveal','Notice and react','blink gaze expression eyes head delayed surprise',(a,q)=>{a.workshop();a.actor(486,342,2.29,'scholar',{...q.react(.3,-.4,.9,-.1),wow:q.pulse(.47,.63,1.54,1.87)})}],

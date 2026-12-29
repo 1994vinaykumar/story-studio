@@ -1,10 +1,20 @@
-# Story Studio 1.1
+# Story Studio 1.2
 
 Story Studio is a free, MIT-licensed animation skill for Codex and Claude Code. Turn a story into an editable shot plan, direct the characters and camera, then render a landscape or portrait MP4 on your computer. The included examples run without an AI account or paid video API.
 
 **[Set up Claude Code or Codex](#claude-code-and-codex)** · **[Render the first example](#install-and-render-your-first-film)**
 
-**[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#comparison)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0)
+**[Download the skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/story-studio-v1.2.0.zip)** · **[Search the library](https://1994vinaykumar.github.io/story-studio/Catalogue.html)** · **[Watch the comparison](https://1994vinaykumar.github.io/story-studio/#joints)** · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.2.0)
+
+## Watch the hands and feet
+
+[![Original, rounded sleeve and joined wrist](demos/Joint-Study.jpg)](https://1994vinaykumar.github.io/story-studio/#joints)
+
+**New in 1.2** · Watch a wave, open palm, key grip, stride, landing and trot in [18 seconds](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/Joint-Study.mp4). Joined hands follow the forearm and open as the character gestures. Free arms swing with the stride. Knees and paws bend above planted contacts. Choose rounded sleeves for simple silhouettes or classic drawing to match older footage. The updated library contains 102 cards.
+
+[Posing guide](references/joints.md) · [Editable comparison](examples/joints.cjs) · [Tests](scripts/joints.test.cjs)
+
+## Earlier comparison
 
 [![Heaven or His Dog? Side by side, the king asks to bring his companion. Studio 1.0 is on the left, Puppet 2.1 in the middle and Studio 1.1 on the right.](demos/Heaven-or-His-Dog-Comparison.jpg)](https://1994vinaykumar.github.io/story-studio/#comparison)
 
@@ -60,13 +70,13 @@ Install the dependencies below, then open your project in a new session. For exa
 
 > /story-studio Make a six-second animation of a brass bird waking up. Start with a close-up of the key turning. Let the bird blink, flutter and land on a hand. Save an editable plan and a landscape MP4 in my project.
 
-Alternatively, run `git clone https://github.com/1994vinaykumar/story-studio.git` and start Claude Code inside the cloned directory. [CLAUDE.md](CLAUDE.md) imports the same instructions there. The version 1.1 ZIP supports the skill-folder method above. The root project instructions are available in the repository.
+Alternatively, run `git clone https://github.com/1994vinaykumar/story-studio.git` and start Claude Code inside the cloned directory. [CLAUDE.md](CLAUDE.md) imports the same instructions there. The version 1.2 ZIP supports the skill-folder method above. The root project instructions are available in the repository.
 
-**Access and testing.** The local renderer and skill are free. Your AI assistant may require a separate plan. We rendered a film with Codex. From a local `.claude/skills/story-studio/` installation, all 14 tests passed and the 480-frame Finch example rendered successfully. We have yet to verify a full generation inside Claude Code.
+**Access and testing.** The local renderer and skill are free. Your AI assistant may require a separate plan. We rendered a film with Codex. From a local `.claude/skills/story-studio/` installation, the original 14 tests passed and the 480-frame Finch example rendered successfully. We have yet to verify a full generation inside Claude Code.
 
 ## Install and render your first film
 
-1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/story-studio-v1.1.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
+1. Download the [skill ZIP](https://github.com/1994vinaykumar/story-studio/releases/download/v1.2.0/story-studio-v1.2.0.zip) and unzip it. The resulting `story-studio` directory contains `SKILL.md`, `Catalogue.html`, the examples and source. You can also clone this repository.
 2. Install **Node.js 22 or newer** with npm, **FFmpeg and ffprobe** with libx264 and AAC support, and **Python 3.9+** with NumPy. The renderer searches your PATH for Python with NumPy. Set `STUDIO_PYTHON` to choose an interpreter. Rebuilding the catalogue also needs FFmpeg with libmp3lame.
 3. Choose a [skill folder](#claude-code-and-codex) for your assistant. For terminal use, keep the folder anywhere.
 4. Open the `story-studio` directory in a terminal. Run these commands there. The examples write to fresh paths and refuse to overwrite a previous export.
@@ -126,6 +136,6 @@ A take that contains speech beyond the final frame needs a longer plan. Use the 
 
 ## Release and license
 
-[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.1.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/SHA256SUMS.txt) · [MIT license](LICENSE)
+[Skill instructions](SKILL.md) · [Release notes](https://github.com/1994vinaykumar/story-studio/releases/tag/v1.2.0) · [SHA-256 checksums](https://github.com/1994vinaykumar/story-studio/releases/download/v1.1.0/SHA256SUMS.txt) · [MIT license](LICENSE)
 
 Story Studio carries forward motion helpers from Story Puppet and retains the original attribution. The comparison is a finished demonstration with narration. The skill ZIP contains the reusable code, catalogue and example plans. The comparison project and source recordings are separate.

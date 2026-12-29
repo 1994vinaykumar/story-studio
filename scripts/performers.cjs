@@ -1,6 +1,7 @@
 'use strict'
 // Body-local +x faces the partner. All floor anchors use logical stage units.
 // The cast is data. A scene can replace any styling field without forking geometry.
+const joint=require('./joints.cjs')
 const {lids,stride}=require('./motion.cjs')
 const {sin,cos,PI,atan2}=Math
 const clamp=x=>Math.max(0,Math.min(1,x))
@@ -145,6 +146,8 @@ function bind(a,wardrobe={}){
   const {dir=1,lean=0,drop=0,palm=0,offer=0,heart=0,touch,reach=touch?1:0}=o
   const p=gait(x,z,dir,o.walk),c=style(key,o.style)
   if(!c.robe)throw Error('Unknown performer '+key)
+  const mode=joint.mode(o)
+  if(mode!=='classic'&&o.walk)p.swing=joint.counter(p.contact.map(f=>[f.x,f.lift/z]),dir,z)
   const top=drop-p.bob+1.5*sin(n/13+c.phase),side=lean
   const {robe,shade,skin}=c
   let wx=touch?90:-82+44*p.swing,wy=-106+top,ang=0
@@ -165,6 +168,24 @@ function bind(a,wardrobe={}){
    const petW=back?0:reach
    const fore='M'+ex+' '+ey+'Q'+A+' '+B+' '+(X-16*petW)+' '+(Y-13*petW)
    const sleeve='M'+sx+' '+sy+'Q'+U+' '+V+' '+ex+' '+ey
+   if(mode!=='classic'){
+    const angle=joint.angle(X-cx,Y-cy,X-sx,Y-sy)
+    const weight=back?0:clamp(reach)
+    const endX=X-weight*15,endY=Y-weight*12
+    const joined='M'+ex+' '+ey+'Q'+A+' '+B+' '+endX+' '+endY
+    pen(joined,ink,33-11*weight);pen(joined,skin,26-11*weight)
+    pen(sleeve,ink,50);pen(sleeve,back?shade:robe,43)
+    at(ex,ey,1,atan2(B-V,A-U),()=>line(-5,-21,-5,21,gold,7))
+    if(mode==='none')return
+    if(!back&&touch){
+     at(X,Y,1,ang,()=>{
+      rect(-26,-23,53,23,skin,11,ink,3)
+      pen('M19 -7H8M20 -13H8','#c26643',2)
+      rect(-27,-27,10,26,gold,4,ink,2.5)
+     })
+    }else joint.hand(a,X,Y,angle,skin,ink,gold,back?0:palm,false,back?0:offer,back?0:-1.14*palm)
+    return
+   }
    pen(fore,ink,39-12*petW);pen(fore,skin,32-12*petW)
    pen(sleeve,ink,50);pen(sleeve,back?shade:robe,43)
    at(ex,ey,1,atan2(B-V,A-U),()=>line(-5,-21,-5,21,gold,7))
@@ -194,9 +215,9 @@ function bind(a,wardrobe={}){
    ell(0,2,112,12,'#16466a36')
    p.contact.forEach(({x,lift},i)=>{
     const X=dir*(x-p.center)/z,Y=-lift/z,d=i?1:-1
-    const leg='M'+(22*d)+' -109Q'+(X+lift/z*.61)+' -65 '+X+' '+(Y-16)
+    const leg=mode==='classic'?'M'+(22*d)+' -109Q'+(X+lift/z*.61)+' -65 '+X+' '+(Y-16):joint.leg(22*d,-109+top*.5,X,Y-16,1,1,lift/z)
     pen(leg,ink,31);pen(leg,skin,24)
-    at(X,Y,1,0,()=>{
+    at(X,Y,1,mode==='classic'?0:joint.roll(lift/z,X-22*d),()=>{
      P('M-18 -16Q-2 -21 6 -15Q29 -19 31 -6Q31 -1 20 -1H-16Q-24 -2 -18 -16Z',i?'#552938':ink,2)
      pen('M-15 -13L2 -8L9 -14',gold,3)
     })
@@ -236,7 +257,8 @@ function bind(a,wardrobe={}){
    p.contact.forEach(({x,lift},i)=>{
     const X=dir*(x-p.center)/z,Y=-lift/z
     at(X,Y,1,0,()=>{
-     const leg='M'+(([-54,-31,31,54][i]-X)*.82)+' -64L0 -9'
+     const root=[-54,-31,31,54][i]-X
+     const leg=o.hands==='classic'?'M'+(([-54,-31,31,54][i]-X)*.82)+' -64L0 -9':joint.leg(root,-64-Y-p.bob+sit*14,0,-9,i<2?-1:1,1,lift/z)
      pen(leg,ink,22);pen(leg,i%2?fur:shadow,16)
      E(3,-7,15,7.5,bib,2.8)
      pen('M8 -9Q6 -6 7 -3','#d59663',1.8)
